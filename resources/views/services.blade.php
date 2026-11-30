@@ -66,9 +66,15 @@
         'openingHoursSpecification' => [
             [
                 '@type' => 'OpeningHoursSpecification',
-                'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
                 'opens' => '09:00',
-                'closes' => '18:00',
+                'closes' => '18:30',
+            ],
+            [
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => ['Saturday', 'Sunday'],
+                'opens' => '09:00',
+                'closes' => '17:30',
             ],
         ],
         'areaServed' => [
@@ -236,6 +242,7 @@
                     </svg>
                 </div>
                 <h2 class="text-lg font-semibold text-white mb-2">Call for Repair</h2>
+                <p class="text-gray-400 text-sm mb-1">Kaveeshana – Technical Head</p>
                 <a href="tel:0755506939" class="text-[#f59e0b] font-medium hover:underline">075 550 69 39</a>
             </div>
             

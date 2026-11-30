@@ -78,7 +78,7 @@ Get hands-on experience with our products:
 
 **MSK Computers Showroom**  
 No.12, Maradana Road, Colombo 08  
-**Hours:** Monday-Saturday 9AM-7PM, Sunday 10AM-6PM
+**Hours:** Mon-Fri 9:00 AM - 6:30 PM, Sat-Sun 9:00 AM - 5:30 PM (Closed on Poya Days)
 
 @component('mail::panel')
 **Why Choose MSK Computers?**

@@ -180,7 +180,7 @@
                                 </svg>
                             </div>
                             <div>
-                                <p class="text-white font-semibold mb-1">0112 95 9005 / 0777 50 69 39</p>
+                                <p class="text-white font-semibold mb-1">0112 95 9005 / 071 53 21 750 / 0777 50 69 39 / 076 444 2221</p>
                                 <p class="text-gray-400 text-sm">Call us anytime</p>
                             </div>
                         </div>
@@ -207,11 +207,11 @@
                     <div class="space-y-4">
                         <div class="flex justify-between items-center p-4 bg-gray-800/50 rounded-lg">
                             <span class="text-gray-300 font-medium">Monday to Friday:</span>
-                            <span class="text-[#f59e0b] font-bold">9:00 AM - 7:00 PM</span>
+                            <span class="text-[#f59e0b] font-bold">9:00 AM - 6:30 PM</span>
                         </div>
                         <div class="flex justify-between items-center p-4 bg-gray-800/50 rounded-lg">
                             <span class="text-gray-300 font-medium">Saturday to Sunday:</span>
-                            <span class="text-[#f59e0b] font-bold">9:00 AM - 6:00 PM</span>
+                            <span class="text-[#f59e0b] font-bold">9:00 AM - 5:30 PM</span>
                         </div>
                         <div class="flex justify-between items-center p-4 bg-red-500/10 border border-red-500/30 rounded-lg">
                             <span class="text-red-400 font-medium">Closed on Poya Days</span>
@@ -219,6 +219,64 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Department Contacts -->
+<section class="py-16 bg-[#0f0f0f]" aria-labelledby="department-contacts-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 id="department-contacts-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Contact Our Departments</h2>
+            <p class="text-lg text-gray-400">Reach the right team faster</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Orders & Deliveries -->
+            <div class="bg-[#1a1a1c] border border-gray-800 rounded-xl p-6 hover:border-[#f59e0b]/30 transition-all duration-300">
+                <h3 class="text-lg font-semibold text-[#f59e0b] mb-1">Orders &amp; Deliveries</h3>
+                <p class="text-white font-medium">Marisha</p>
+                <a href="tel:+94722696939" class="block text-gray-300 hover:text-[#f59e0b] mt-2">072 269 6939</a>
+                <a href="https://wa.me/94722696939" target="_blank" rel="noopener" class="inline-block mt-4 bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">WhatsApp</a>
+            </div>
+
+            <!-- Technical Support -->
+            <div class="bg-[#1a1a1c] border border-gray-800 rounded-xl p-6 hover:border-[#f59e0b]/30 transition-all duration-300">
+                <h3 class="text-lg font-semibold text-[#f59e0b] mb-1">Technical Support</h3>
+                <p class="text-white font-medium">Kaveeshana <span class="text-gray-400 font-normal">– Technical Head</span></p>
+                <a href="tel:+94755506939" class="block text-gray-300 hover:text-[#f59e0b] mt-2">075 550 6939</a>
+                <a href="https://wa.me/94755506939" target="_blank" rel="noopener" class="inline-block mt-4 bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">WhatsApp</a>
+            </div>
+
+            <!-- General Inquiries -->
+            <div class="bg-[#1a1a1c] border border-gray-800 rounded-xl p-6 hover:border-[#f59e0b]/30 transition-all duration-300">
+                <h3 class="text-lg font-semibold text-[#f59e0b] mb-1">General Inquiries</h3>
+                <p class="text-white font-medium">Dilanka Sandaruwan <span class="text-gray-400 font-normal">– Operations Manager</span></p>
+                <a href="tel:+94763560380" class="block text-gray-300 hover:text-[#f59e0b] mt-2">+94 76 356 0380</a>
+                <a href="https://wa.me/94763560380" target="_blank" rel="noopener" class="inline-block mt-4 bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">WhatsApp (Inquiries only)</a>
+            </div>
+
+            <!-- Shop Hotline -->
+            <div class="bg-[#1a1a1c] border border-gray-800 rounded-xl p-6 hover:border-[#f59e0b]/30 transition-all duration-300">
+                <h3 class="text-lg font-semibold text-[#f59e0b] mb-1">Shop Hotline</h3>
+                <p class="text-white font-medium">Geethanjana <span class="text-gray-400 font-normal">– Shop Manager</span></p>
+                <a href="tel:+94112959005" class="block text-gray-300 hover:text-[#f59e0b] mt-2">011 295 9005</a>
+            </div>
+
+            <!-- Quotations -->
+            <div class="bg-[#1a1a1c] border border-gray-800 rounded-xl p-6 hover:border-[#f59e0b]/30 transition-all duration-300">
+                <h3 class="text-lg font-semibold text-[#f59e0b] mb-1">Quotations</h3>
+                <p class="text-white font-medium">Geethanjana <span class="text-gray-400 font-normal">– Quotation Handler</span></p>
+                <a href="tel:+94715321750" class="block text-gray-300 hover:text-[#f59e0b] mt-2">071 532 1750</a>
+            </div>
+
+            <!-- Laptop / Repair Side -->
+            <div class="bg-[#1a1a1c] border border-gray-800 rounded-xl p-6 hover:border-[#f59e0b]/30 transition-all duration-300">
+                <h3 class="text-lg font-semibold text-[#f59e0b] mb-1">Laptop / Repair Side</h3>
+                <p class="text-white font-medium">Saurika / Hiruka</p>
+                <a href="tel:+94764442221" class="block text-gray-300 hover:text-[#f59e0b] mt-2">076 444 2221</a>
+                <a href="https://wa.me/94764442221" target="_blank" rel="noopener" class="inline-block mt-4 bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">WhatsApp</a>
             </div>
         </div>
     </div>
@@ -366,7 +424,7 @@
                         </svg>
                         <div>
                             <p class="text-white font-medium">Phone</p>
-                            <p class="text-gray-400 text-sm">0112 95 9005 / 0777 50 69 39</p>
+                            <p class="text-gray-400 text-sm">0112 95 9005 / 071 53 21 750 / 0777 50 69 39 / 076 444 2221</p>
                         </div>
                     </div>
                     
@@ -376,7 +434,8 @@
                         </svg>
                         <div>
                             <p class="text-white font-medium">Hours</p>
-                            <p class="text-gray-400 text-sm">Mon-Fri: 9AM-7PM, Sat-Sun: 9AM-6PM</p>
+                            <p class="text-gray-400 text-sm">Mon-Fri: 9:00 AM - 6:30 PM, Sat-Sun: 9:00 AM - 5:30 PM</p>
+                            <p class="text-gray-500 text-xs">Closed on Poya Days</p>
                         </div>
                     </div>
                 </div>

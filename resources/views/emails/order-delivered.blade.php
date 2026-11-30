@@ -60,7 +60,7 @@ Register Products
 ### Warranty Service
 - **Coverage:** As per manufacturer terms
 - **Service Center:** No.12, Maradana Road, Colombo 08
-- **Hours:** Monday-Saturday 9AM-7PM
+- **Hours:** Mon-Fri 9:00 AM - 6:30 PM, Sat-Sun 9:00 AM - 5:30 PM (Closed on Poya Days)
 
 @component('mail::panel')
 **Feedback Request** ⭐

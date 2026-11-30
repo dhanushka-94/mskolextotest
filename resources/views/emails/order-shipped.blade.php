@@ -56,7 +56,7 @@ Track Your Package
 
 ## What to Expect
 
-🕐 **Delivery Hours:** 9:00 AM - 6:00 PM  
+🕐 **Business Hours:** Mon-Fri 9:00 AM - 6:30 PM, Sat-Sun 9:00 AM - 5:30 PM (Closed on Poya Days)  
 📞 **Courier Contact:** They'll call you 30 minutes before arrival  
 💳 **Payment:** {{ $order->payment_method === 'cash_on_delivery' ? 'Have exact amount ready' : 'Already paid - No payment required' }}
 

@@ -96,8 +96,9 @@ If you have any questions about your order:
 No.12, Maradana Road, Colombo 08
 
 **Business Hours:**  
-Monday - Saturday: 9:00 AM - 7:00 PM  
-Sunday: 10:00 AM - 6:00 PM
+Monday - Friday: 9:00 AM - 6:30 PM  
+Saturday - Sunday: 9:00 AM - 5:30 PM  
+Closed on Poya Days
 
 Thank you for choosing MSK Computers!
 

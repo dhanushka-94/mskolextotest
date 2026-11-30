@@ -353,6 +353,7 @@
                         <div class="space-y-1">
                             <div><a href="tel:+94112959005" class="text-[#f59e0b] hover:text-[#d97706] text-sm">0112 95 9005</a></div>
                             <div><a href="tel:+94777506939" class="text-[#f59e0b] hover:text-[#d97706] text-sm">0777 50 69 39</a></div>
+                            <div><span class="text-gray-400 text-xs">Orders &amp; Deliveries – Marisha:</span> <a href="tel:+94722696939" class="text-[#f59e0b] hover:text-[#d97706] text-sm">072 269 6939</a></div>
                         </div>
                         <div class="text-xs text-gray-400">Call us anytime</div>
                     </div>

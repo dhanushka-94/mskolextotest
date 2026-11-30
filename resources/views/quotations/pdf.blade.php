@@ -287,7 +287,7 @@
                     <div class="company-tagline">Empowering Tech Solutions, Every Day.</div>
                     <div class="company-details">
                         <div>No.296/3D, Delpe Junction, Ragama, Sri Lanka</div>
-                        <div>0112 95 9005 / 0777 50 69 39</div>
+                        <div>0112 95 9005 / 071 53 21 750 / 0777 50 69 39 / 076 444 2221</div>
                         <div>info@mskcomputers.lk</div>
                     </div>
                 </div>

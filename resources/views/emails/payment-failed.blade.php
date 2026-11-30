@@ -58,7 +58,7 @@ Retry Payment
 ### Option 3: Visit Our Store
 **MSK Computers Showroom**  
 No.12, Maradana Road, Colombo 08  
-**Hours:** Monday-Saturday 9AM-7PM
+**Hours:** Mon-Fri 9:00 AM - 6:30 PM, Sat-Sun 9:00 AM - 5:30 PM (Closed on Poya Days)
 
 **Payment Options Available:**
 - 💳 Credit/Debit Cards
