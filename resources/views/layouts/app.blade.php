@@ -18,13 +18,15 @@
     
     <!-- Open Graph Meta Tags (default share preview logo) -->
     @php
-        $defaultShareImage = asset('images/msk-share-og.png') . '?v=' . config('assets.version', '20261116');
+        $defaultShareImage = asset('images/msk-share-og-1200x630.png') . '?v=' . config('assets.version', '20261116');
     @endphp
     <meta property="og:title" content="@yield('og_title', 'MSK COMPUTERS')">
     <meta property="og:description" content="@yield('og_description', 'MSK Computers - Your trusted partner for computer hardware and technology solutions.')">
     <meta property="og:image" content="@yield('og_image', $defaultShareImage)">
     <meta property="og:image:secure_url" content="@yield('og_image', $defaultShareImage)">
     <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="@yield('og_image_alt', 'MSK Computers — Your Best IT Partner')">
     <meta property="og:url" content="@yield('canonical', url()->current())">
     <meta property="og:type" content="@yield('og_type', 'website')">
