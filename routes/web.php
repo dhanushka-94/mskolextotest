@@ -80,6 +80,13 @@ Route::middleware(['auth', \App\Http\Middleware\AdminMiddleware::class])->prefix
         // Slider Management
         Route::resource('sliders', App\Http\Controllers\Admin\SliderController::class);
 
+        // Happy Customers (homepage carousel)
+        Route::resource('happy-customers', App\Http\Controllers\Admin\HappyCustomerImageController::class)
+            ->except(['show'])
+            ->parameters(['happy-customers' => 'happyCustomerImage']);
+        Route::post('happy-customers/{happyCustomerImage}/toggle', [App\Http\Controllers\Admin\HappyCustomerImageController::class, 'toggle'])
+            ->name('happy-customers.toggle');
+
         // Category display order (drag-and-drop)
         Route::get('/category-order', [App\Http\Controllers\Admin\CategoryOrderController::class, 'index'])->name('category-order.index');
         Route::post('/category-order/reorder-main', [App\Http\Controllers\Admin\CategoryOrderController::class, 'reorderMain'])->name('category-order.reorder-main');

@@ -465,20 +465,24 @@
                 <!-- Continuous Scrolling Track -->
                 <div class="carousel-track-continuous flex animate-scroll-right" id="carouselTrackContinuous">
                     <!-- First Set of Photos -->
-                    @foreach($happyCustomerImages as $index => $image)
+                    @foreach($happyCustomerImages as $image)
                     <div class="customer-photo-card flex-shrink-0 w-48 h-48 rounded-2xl overflow-hidden border-2 border-gray-800 hover:border-[#f59e0b] transition-all duration-300 group mx-3">
-                        <img src="{{ asset($image) }}" 
-                             alt="Happy MSK Customer" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <img src="{{ $image->image_url }}"
+                             alt="{{ $image->alt_text ?: 'Happy MSK Customer' }}"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                             loading="lazy"
+                             decoding="async">
                     </div>
                     @endforeach
 
                     <!-- Duplicate Set for Seamless Loop -->
-                    @foreach($happyCustomerImages as $index => $image)
+                    @foreach($happyCustomerImages as $image)
                     <div class="customer-photo-card flex-shrink-0 w-48 h-48 rounded-2xl overflow-hidden border-2 border-gray-800 hover:border-[#f59e0b] transition-all duration-300 group mx-3">
-                        <img src="{{ asset($image) }}" 
-                             alt="Happy MSK Customer" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <img src="{{ $image->image_url }}"
+                             alt="{{ $image->alt_text ?: 'Happy MSK Customer' }}"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                             loading="lazy"
+                             decoding="async">
                     </div>
                     @endforeach
                 </div>
