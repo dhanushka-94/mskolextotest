@@ -541,6 +541,12 @@
                 </div>
                 
                 <a href="{{ route('promotions.index') }}" class="text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium whitespace-nowrap {{ request()->routeIs('promotions.*') ? 'text-primary-400' : '' }}">Promotions</a>
+                <a href="{{ route('asus.index') }}"
+                   class="asus-nav-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-sm font-bold whitespace-nowrap transition-all {{ request()->routeIs('asus.*') ? 'border-[#e31c25] bg-[#e31c25]/20 text-white shadow-[0_0_18px_rgba(227,28,37,0.35)]' : 'border-[#e31c25]/50 bg-[#e31c25]/10 text-[#ff4d57] hover:bg-[#e31c25]/20 hover:text-white' }}"
+                   title="ASUS ROG & Professional products in Sri Lanka">
+                    <img src="{{ asset('images/brands/asus-rog-logo.png') }}" alt="" class="h-5 w-auto object-contain" width="28" height="20" loading="lazy" decoding="async" aria-hidden="true">
+                    <span>ASUS</span>
+                </a>
                 <a href="{{ route('orders.track') }}" class="text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium whitespace-nowrap {{ request()->routeIs('orders.track') ? 'text-primary-400' : '' }}">Track Order</a>
                 <a href="{{ route('services.index') }}" class="text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium whitespace-nowrap {{ request()->routeIs('services.*') ? 'text-primary-400' : '' }}">Service Center</a>
                 <a href="{{ route('bank-details.index') }}" class="text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium whitespace-nowrap {{ request()->routeIs('bank-details.*') ? 'text-primary-400' : '' }}">Bank Details</a>
@@ -598,6 +604,11 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
                         </svg>
                         Promotions
+                    </a>
+
+                    <a href="{{ route('asus.index') }}" class="flex items-center py-3 rounded-lg px-3 border transition-colors {{ request()->routeIs('asus.*') ? 'text-white bg-[#e31c25]/20 border-[#e31c25]/50' : 'text-[#ff4d57] bg-[#e31c25]/10 border-[#e31c25]/30 hover:bg-[#e31c25]/20' }}">
+                        <img src="{{ asset('images/brands/asus-rog-logo.png') }}" alt="" class="h-7 w-auto object-contain mr-3" width="36" height="28" loading="lazy" decoding="async" aria-hidden="true">
+                        <span class="font-bold">ASUS / ROG</span>
                     </a>
                     
                     <a href="{{ route('orders.track') }}" class="flex items-center py-3 text-gray-300 hover:text-primary-400 transition-colors {{ request()->routeIs('orders.track') ? 'text-primary-400 bg-primary-500/10' : '' }} rounded-lg px-3">
@@ -847,6 +858,7 @@
                         <li><a href="{{ route('home') }}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Home</a></li>
                         <li><a href="{{ route('categories.index') }}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">All Categories</a></li>
                         <li><a href="{{ route('promotions.index') }}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Promotions</a></li>
+                        <li><a href="{{ route('asus.index') }}" class="text-[#ff4d57] hover:text-white transition-colors text-sm font-semibold">ASUS / ROG Sri Lanka</a></li>
                         <li><a href="{{ route('orders.track') }}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Track Order</a></li>
                         <li><a href="{{ route('about-us.index') }}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">About Us</a></li>
                         <li><a href="{{ route('contact-us.index') }}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Contact Us</a></li>

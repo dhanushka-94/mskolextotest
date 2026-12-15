@@ -2,7 +2,7 @@
 
 @section('title', 'MSK COMPUTERS - Laptops & PC Builds | Computer Store Sri Lanka')
 @section('description', 'Buy brand-new and used laptops and custom PC builds in Sri Lanka at MSK Computers. Gaming PCs, student & business notebooks, warranty support — plus Baseus and Ugreen accessories.')
-@section('keywords', 'MSK Computers, laptops Sri Lanka, PC builds Sri Lanka, gaming laptop, brand new laptop, used laptop, gaming PC, custom PC build, Baseus Sri Lanka, Ugreen Sri Lanka, Ragama computer store')
+@section('keywords', 'MSK Computers, laptops Sri Lanka, PC builds Sri Lanka, gaming laptop, brand new laptop, used laptop, gaming PC, custom PC build, ASUS Sri Lanka, ASUS ROG Sri Lanka, Republic of Gamers Sri Lanka, ASUS professional, ASUS consumer, Baseus Sri Lanka, Ugreen Sri Lanka, Ragama computer store')
 @section('og_title', 'MSK COMPUTERS - Laptops & PC Builds | Sri Lanka')
 @section('og_description', 'Shop laptops and custom PC builds at MSK Computers Sri Lanka — brand-new and used options with MSK warranty support. Also Baseus and Ugreen accessories.')
 @section('og_type', 'website')
@@ -494,6 +494,62 @@
             @endif
         </div>
 
+    </div>
+</section>
+
+{{-- ASUS / ROG brand spotlight (SEO) --}}
+<section class="py-10 md:py-14 bg-gradient-to-b from-black via-[#12080a] to-black border-t border-[#e31c25]/25" aria-labelledby="asus-home-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-[#e31c25]/30 bg-gradient-to-br from-[#1a0507]/80 via-[#0d0d0f] to-black p-6 md:p-10 overflow-hidden relative">
+            <div class="absolute -right-10 -top-10 w-56 h-56 bg-[#e31c25]/20 blur-3xl rounded-full pointer-events-none" aria-hidden="true"></div>
+
+            <div class="relative grid lg:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
+                <div>
+                    <div class="flex flex-wrap items-center gap-4 mb-5">
+                        <img src="{{ asset('images/brands/asus-logo.png') }}" alt="Buy ASUS professional and consumer products in Sri Lanka — MSK Computers" class="h-9 sm:h-11 w-auto object-contain" width="160" height="40" loading="lazy" decoding="async">
+                        <img src="{{ asset('images/brands/asus-rog-logo.png') }}" alt="Buy ASUS ROG Republic of Gamers Sri Lanka — MSK Computers" class="h-12 sm:h-14 w-auto object-contain" width="140" height="56" loading="lazy" decoding="async">
+                    </div>
+                    <h2 id="asus-home-heading" class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3">
+                        Buy <span class="text-[#ff4d57]">ASUS</span> in Sri Lanka — ROG &amp; Professional
+                    </h2>
+                    <p class="text-sm sm:text-base text-gray-400 leading-relaxed mb-4 max-w-2xl">
+                        Shop <strong class="text-gray-200">ROG — Republic of Gamers｜Sri Lankan ASUS</strong> for high-performance gaming,
+                        plus <strong class="text-gray-200">ASUS professional and consumer-level products</strong> for work and everyday PCs —
+                        Ragama showroom support and island-wide delivery.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-5 text-[11px] font-semibold text-gray-400">
+                        <span class="px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03]">Island-wide delivery</span>
+                        <span class="px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03]">Warranty guidance</span>
+                        <span class="px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03]">Ragama showroom</span>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="{{ route('asus.index') }}#asus-rog" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#e31c25] hover:bg-[#c41820] text-white font-bold text-sm transition-colors shadow-lg shadow-red-900/25">
+                            <img src="{{ asset('images/brands/asus-rog-logo.png') }}" alt="" class="h-5 w-auto" width="28" height="20" aria-hidden="true">
+                            ROG Republic of Gamers
+                        </a>
+                        <a href="{{ route('asus.index') }}#asus-professional" class="inline-flex items-center px-5 py-3 rounded-lg border border-gray-500 hover:border-white text-white font-semibold text-sm transition-colors">
+                            Professional &amp; Consumer
+                        </a>
+                        <a href="{{ route('asus.index') }}" class="inline-flex items-center px-4 py-3 text-[#ff4d57] hover:text-white font-semibold text-sm transition-colors">
+                            View all ASUS →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <a href="{{ route('asus.index', ['line' => 'rog']) }}" class="block rounded-xl border border-[#e31c25]/35 bg-black/50 p-5 hover:border-[#e31c25] hover:-translate-y-0.5 transition-all duration-300">
+                        <p class="text-xs font-bold tracking-wider text-[#ff4d57] mb-2">GAMING</p>
+                        <h3 class="text-lg font-bold text-white mb-2">ROG — Republic of Gamers｜Sri Lankan ASUS</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Republic of Gamers motherboards, TUF series, and enthusiast components.</p>
+                    </a>
+                    <a href="{{ route('asus.index', ['line' => 'professional']) }}" class="block rounded-xl border border-white/15 bg-black/50 p-5 hover:border-gray-400 hover:-translate-y-0.5 transition-all duration-300">
+                        <p class="text-xs font-bold tracking-wider text-gray-400 mb-2">PRO / HOME</p>
+                        <h3 class="text-lg font-bold text-white mb-2">Professional &amp; Consumer</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">ASUS laptops, Prime boards, monitors, and everyday PC parts.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 

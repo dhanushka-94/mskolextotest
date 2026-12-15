@@ -110,6 +110,9 @@ Route::get('/api/search/suggestions', [SearchController::class, 'suggestions'])-
 // Promotions Route
 Route::get('/promotions', [ProductController::class, 'promotions'])->name('promotions.index');
 
+// ASUS brand landing (SEO catalogue page)
+Route::get('/asus', [App\Http\Controllers\AsusController::class, 'index'])->name('asus.index');
+
 // Services page
 Route::get('/services', function () {
     return view('services');

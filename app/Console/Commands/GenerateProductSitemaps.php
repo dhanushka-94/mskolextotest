@@ -63,6 +63,7 @@ class GenerateProductSitemaps extends Command
             ['url' => $this->seoUrl('/categories'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['url' => $this->seoUrl('/products'), 'priority' => '0.9', 'changefreq' => 'daily'],
             ['url' => $this->seoUrl('/promotions'), 'priority' => '0.8', 'changefreq' => 'weekly'],
+            ['url' => $this->seoUrl('/asus'), 'priority' => '0.9', 'changefreq' => 'daily'],
             ['url' => $this->seoUrl('/about-us'), 'priority' => '0.7', 'changefreq' => 'monthly'],
             ['url' => $this->seoUrl('/contact-us'), 'priority' => '0.7', 'changefreq' => 'monthly'],
             ['url' => $this->seoUrl('/services'), 'priority' => '0.9', 'changefreq' => 'weekly'],
