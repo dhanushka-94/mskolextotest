@@ -426,19 +426,21 @@ class Order extends Model
     public function logOrderDeleted(?string $reason = null)
     {
         $snapshot = $this->getDeletionActivitySnapshot();
-        $itemSummary = collect($snapshot['items'])
-            ->map(fn ($item) => "{$item['quantity']} x {$item['product_name']} @ {$item['unit_price_formatted']} = {$item['total_price_formatted']}")
-            ->implode('; ');
 
+        // Keep description short — activity_logs.description is limited;
+        // full item/pricing detail lives in properties JSON.
         $description = "Order {$this->order_number} deleted"
             . " — customer: {$this->customer_name}"
             . " — total: {$snapshot['pricing']['total_amount_formatted']}"
-            . " — {$snapshot['items_count']} item(s)"
-            . ($itemSummary !== '' ? " [{$itemSummary}]" : '');
+            . " — {$snapshot['items_count']} item(s)";
 
         if ($reason) {
             $description .= " — reason: {$reason}";
             $snapshot['deletion_reason'] = $reason;
+        }
+
+        if (mb_strlen($description) > 480) {
+            $description = mb_substr($description, 0, 477) . '...';
         }
 
         $causer = Auth::user();
