@@ -109,6 +109,19 @@
     
     <!-- Cart Animation Styles -->
     <style>
+        /* Text selection: brand amber, red while the Christmas theme is on */
+        ::selection {
+            background-color: #f59e0b;
+            color: #000;
+            text-shadow: none;
+        }
+
+        .christmas-active::selection,
+        .christmas-active ::selection {
+            background-color: #be123c;
+            color: #fff;
+        }
+
         @keyframes cartShake {
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-2px) rotate(-1deg); }
@@ -204,13 +217,13 @@
     <!-- Top Contact Bar -->
     <div class="bg-black border-b border-gray-800 christmas-topbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row justify-between items-center py-2 text-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:space-x-4 text-gray-300 text-center sm:text-left">
-                    <div class="flex items-center justify-center sm:justify-start space-x-2 mb-1 sm:mb-0">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap justify-between items-center gap-y-1 py-2 text-sm">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:space-x-4 text-gray-300 text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 mb-1 sm:mb-0">
                         <svg class="w-4 h-4 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                         </svg>
-                        <span class="text-xs sm:text-sm">0112 95 9005 / 071 53 21 750 / 0777 50 69 39</span>
+                        <span class="text-xs sm:text-sm whitespace-nowrap">0112 95 9005 / 071 53 21 750 / 0777 50 69 39</span>
                         <a href="tel:+94764442221" class="text-xs sm:text-sm font-semibold text-primary-400 whitespace-nowrap">Laptop Inquiries: 076 444 2221</a>
                     </div>
                     <span class="hidden sm:inline">|</span>
@@ -286,7 +299,7 @@
                                  class="w-24 sm:w-32 md:w-40 h-auto object-contain {{ isset($isChristmasActive) && $isChristmasActive ? 'christmas-logo-glow' : '' }}">
                         </div>
                         <div class="hidden sm:block">
-                            <h1 class="text-sm md:text-xl font-bold text-primary-400">MSK COMPUTERS</h1>
+                            <span class="block text-sm md:text-xl font-bold text-primary-400">MSK COMPUTERS</span>
                             <p class="text-xs text-gray-400 hidden md:block">Empowering Tech Solutions, Every Day.</p>
                         </div>
                     </a>

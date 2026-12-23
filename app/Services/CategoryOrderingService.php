@@ -25,7 +25,8 @@ class CategoryOrderingService
      */
     public static function getDbOrderMap(): array
     {
-        return Cache::remember(self::ORDER_MAP_CACHE_KEY, PerformanceCacheService::CATEGORY_CACHE_DURATION * 60, function () {
+        // memo(): read the cache store once per request, not once per sort call
+        return Cache::memo()->remember(self::ORDER_MAP_CACHE_KEY, PerformanceCacheService::CATEGORY_CACHE_DURATION * 60, function () {
             return CategoryDisplayOrder::query()
                 ->pluck('sort_order', 'category_id')
                 ->mapWithKeys(fn ($order, $id) => [(int) $id => (int) $order])
@@ -38,7 +39,7 @@ class CategoryOrderingService
      */
     public static function clearOrderMapCache(): void
     {
-        Cache::forget(self::ORDER_MAP_CACHE_KEY);
+        Cache::memo()->forget(self::ORDER_MAP_CACHE_KEY);
     }
 
     /**

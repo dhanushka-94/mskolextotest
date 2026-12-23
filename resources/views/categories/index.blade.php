@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Categories - MSK COMPUTERS')
-@section('description', 'Browse our computer hardware categories including gaming PCs, laptops, monitors, and components at MSK COMPUTERS.')
+@section('title', 'Computer Shop Categories in Sri Lanka | MSK Computers')
+@section('description', 'Browse laptops, PC builds, monitors, components and accessories by category at MSK Computers, Sri Lanka.')
 
 @section('content')
 <!-- Compact Header -->

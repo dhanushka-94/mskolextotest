@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'Products - MSK COMPUTERS')
-@section('description', 'Browse our extensive collection of computer hardware, gaming PCs, laptops, and accessories at MSK COMPUTERS.')
+@section('title', 'Laptops, PC Parts & Accessories Prices in Sri Lanka | MSK Computers')
+@section('description', 'See prices for laptops, PC builds, computer parts and accessories in Sri Lanka at MSK Computers, with island-wide delivery and warranty support.')
+
+@push('structured_data')
+    @include('partials.listing-structured-data', [
+        'listName' => 'Products at MSK Computers',
+        'crumbs' => ['Home' => route('home'), 'Products' => route('products.index')],
+        'items' => collect($products->items())->filter(fn ($p) => $p->category)->map(fn ($p) => [
+            'name' => $p->name,
+            'url' => route('products.show', ['category' => $p->category->slug ?: $p->category->id, 'product' => $p->slug ?: $p->id]),
+        ])->values()->all(),
+    ])
+@endpush
 
 @section('content')
 <!-- Page Header -->

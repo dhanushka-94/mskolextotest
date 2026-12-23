@@ -1,11 +1,31 @@
 @extends('layouts.app')
 
-@section('title', $category->name . ' - MSK COMPUTERS')
-@section('description', 'Shop ' . $category->name . ' at MSK Computers. Find the best deals on computer hardware and technology products in Sri Lanka.')
-@section('keywords', $category->name . ', computer hardware, MSK Computers, Sri Lanka, technology, ' . strtolower($category->name))
-@section('og_title', $category->name . ' - MSK COMPUTERS')
-@section('og_description', 'Discover premium ' . $category->name . ' products at MSK Computers. Quality computer hardware and technology solutions.')
+@php
+    $seoName = \App\Support\SeoText::categoryName($category);
+    $seoTitle = $seoName . ' Prices in Sri Lanka | MSK Computers';
+    $seoDescription = 'Buy ' . $seoName . ' in Sri Lanka from MSK Computers. See current prices and stock, with island-wide delivery and warranty support.';
+@endphp
+@section('title', $seoTitle)
+@section('description', $seoDescription)
+@section('keywords', $seoName . ', ' . $seoName . ' price in Sri Lanka, MSK Computers, computer shop Sri Lanka')
+@section('og_title', $seoTitle)
+@section('og_description', $seoDescription)
 @section('og_type', 'product.group')
+
+@push('structured_data')
+    @include('partials.listing-structured-data', [
+        'listName' => $seoName,
+        'crumbs' => [
+            'Home' => route('home'),
+            'Categories' => route('categories.index'),
+            $seoName => route('categories.show', $category->slug ?: $category->id),
+        ],
+        'items' => collect($products->items())->map(fn ($p) => [
+            'name' => $p->name,
+            'url' => route('products.show', ['category' => $category->slug ?: $category->id, 'product' => $p->slug ?: $p->id]),
+        ])->all(),
+    ])
+@endpush
 
 @section('content')
 @php

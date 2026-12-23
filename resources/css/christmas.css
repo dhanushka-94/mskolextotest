@@ -463,13 +463,44 @@
 /* Santa sleigh flying across */
 .xmas-sleigh {
     position: fixed; top: 0; left: 0; z-index: 2147483000; pointer-events: none;
-    width: clamp(220px, 30vw, 430px); transform: translate(-130%, 15vh);
+    display: flex; align-items: center; width: clamp(330px, 54vw, 720px); transform: translate(-130%, 15vh);
     animation: xmas-fly 32s linear 2s infinite;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .45));
 }
-.xmas-sleigh svg { display: block; width: 100%; height: auto; animation: xmas-bob 2s ease-in-out infinite; }
-.xmas-trail { position: absolute; right: 100%; top: 45%; white-space: nowrap; color: #fde68a; }
+.xmas-sleigh svg { display: block; flex: 0 0 60%; width: 60%; height: auto; animation: xmas-bob 2s ease-in-out infinite; }
 @keyframes xmas-bob { 50% { transform: translateY(-10px) rotate(-2deg); } }
+/* Offer banner towed behind the sleigh */
+.xmas-banner {
+    flex: 1; position: relative; display: block; pointer-events: auto; text-align: center; color: #fff;
+    padding: .45em 1.1em; font-size: clamp(9px, 1.35vw, 17px); line-height: 1.2;
+    background: linear-gradient(135deg, #b91c1c, #e11d2e 50%, #b91c1c);
+    border: 2px solid #fcd34d; border-radius: 6px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 7% 50%);
+    animation: xmas-wave-flag 1.4s ease-in-out infinite;
+}
+.xmas-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.45) 50%, transparent 60%); background-size: 250% 100%; animation: xmas-shine 2.4s linear infinite; }
+/* un-mirrors the text on the return flight (switches while off screen) */
+.xmas-banner span { display: block; animation: xmas-unflip 32s linear 2s infinite; }
+.xmas-banner b, .xmas-banner strong, .xmas-banner small { display: block; white-space: nowrap; }
+.xmas-banner b { color: #fde68a; font-size: .8em; }
+.xmas-banner strong { font-size: 1.15em; font-weight: 800; }
+.xmas-banner small { font-size: .72em; opacity: .9; }
+@keyframes xmas-wave-flag { 0%, 100% { transform: skewY(2deg) translateY(2px); } 50% { transform: skewY(-2deg) translateY(-3px); } }
+@keyframes xmas-shine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+@keyframes xmas-unflip { 0%, 46% { transform: scaleX(1); } 46.01%, 92% { transform: scaleX(-1); } 92.01%, 100% { transform: scaleX(1); } }
+
+/* Galloping reindeer, waving Santa, blinking nose, falling gifts */
+.xmas-sleigh .leg { transform-box: fill-box; transform-origin: 50% 0; animation: xmas-gallop .5s ease-in-out infinite alternate; }
+.xmas-sleigh .leg.b { animation-direction: alternate-reverse; }
+.xmas-sleigh .wave { transform-box: fill-box; transform-origin: 100% 100%; animation: xmas-hello .7s ease-in-out infinite alternate; }
+.xmas-sleigh .nose { animation: xmas-blink 1s steps(2, start) infinite; }
+@keyframes xmas-gallop { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes xmas-hello { from { transform: rotate(-12deg); } to { transform: rotate(25deg); } }
+@keyframes xmas-blink { 50% { opacity: .35; } }
+.xmas-drop { position: absolute; left: 46%; top: 70%; font-style: normal; font-size: clamp(14px, 1.8vw, 24px); opacity: 0; animation: xmas-fall 2.4s ease-in infinite; }
+.xmas-drop.d2 { left: 52%; animation-delay: .8s; }
+.xmas-drop.d3 { left: 58%; animation-delay: 1.6s; }
+@keyframes xmas-fall { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(-60px, 130px) rotate(240deg); opacity: 0; } }
 /* left to right near the top, then back again lower down */
 @keyframes xmas-fly {
     0%     { transform: translate(-130%, 15vh) scaleX(1); }
@@ -501,4 +532,12 @@
 @media (prefers-reduced-motion: reduce) {
     .christmas-decorations, .xmas-sleigh { display: none; }
     .xmas-lights i, .xmas-bauble { animation: none; }
+}
+
+/* Phones: bigger, simpler offer banner */
+@media (max-width: 640px) {
+    .xmas-sleigh { width: 96vw; }
+    .xmas-sleigh svg { flex-basis: 55%; width: 55%; }
+    .xmas-banner { font-size: 11px; padding: .45em .5em .45em 1.1em; }
+    .xmas-banner small { display: none; }
 }
