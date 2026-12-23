@@ -11,8 +11,6 @@
 @php
     $isBaseusCategory = strtoupper(trim($category->name)) === 'BASEUS' || (optional($category->parent)->name && strtoupper(trim(optional($category->parent)->name)) === 'BASEUS');
     $isUgreenCategory = strtoupper(trim($category->name)) === 'UGREEN' || (optional($category->parent)->name && strtoupper(trim(optional($category->parent)->name)) === 'UGREEN');
-    $isLaptopExpertCatalog = isset($catalogSource) && $catalogSource === 'laptopexpert';
-    $catalogRouteParams = $isLaptopExpertCatalog ? ['catalog' => 'laptopexpert'] : [];
 @endphp
 <!-- Compact Category Header -->
 <section class="relative bg-[#0f0f0f] border-b border-gray-800/30 py-4 md:py-6 {{ $isBaseusCategory ? 'baseus-category-theme' : ($isUgreenCategory ? 'ugreen-category-theme' : '') }}">
@@ -306,7 +304,7 @@
                     @if($products->count() > 0)
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 mb-8 md:mb-12" id="products-grid">
                 @foreach($products as $product)
-                    <a href="{{ route('products.show', array_merge(['category' => $category->slug ?: $category->id, 'product' => $product->slug], $catalogRouteParams)) }}" class="product-card block bg-[#1c1c1e] rounded-xl border border-gray-800/30 overflow-hidden hover:border-[#f59e0b]/30 transition-all duration-300 group shadow-lg hover:shadow-xl hover:shadow-[#f59e0b]/10 cursor-pointer">
+                    <a href="{{ route('products.show', ['category' => $category->slug ?: $category->id, 'product' => $product->slug]) }}" class="product-card block bg-[#1c1c1e] rounded-xl border border-gray-800/30 overflow-hidden hover:border-[#f59e0b]/30 transition-all duration-300 group shadow-lg hover:shadow-xl hover:shadow-[#f59e0b]/10 cursor-pointer">
                         <!-- Product Image -->
                         <div class="relative overflow-hidden bg-[#1a1a1c] aspect-[4/3]">
                             <img 
@@ -793,7 +791,6 @@
 
     /** Category slug (or id) for the listing page — must match server-rendered links, not product.category (parent). */
     const listingCategorySlug = @json($category->slug ?: (string) $category->id);
-    const listingCatalogQuery = @json($isLaptopExpertCatalog ? '?catalog=laptopexpert' : '');
 
     /** Match SmaProduct::listingQuantityFromRaw — JSON may send numbers or strings */
     function listingStockQty(product) {
@@ -871,10 +868,6 @@
             for (let [key, value] of formData.entries()) {
                 params.append(key, value);
                 // console.log('📝 Filter param:', key, '=', value);
-            }
-
-            if (document.documentElement.dataset.catalogSource === 'laptopexpert') {
-                params.set('catalog', 'laptopexpert');
             }
 
             // Make AJAX request
@@ -1014,7 +1007,7 @@
 
                 // Same segment as Blade route('products.show', ['category' => $category, ...]) — current listing, not product.category (main).
                 const productSlug = product.slug || product.id;
-                const productUrl = `/${listingCategorySlug}/${productSlug}${listingCatalogQuery}`;
+                const productUrl = `/${listingCategorySlug}/${productSlug}`;
                 
                 gridHTML += `
                     <a href="${productUrl}" class="product-card block bg-[#1c1c1e] rounded-xl border border-gray-800/30 overflow-hidden hover:border-[#f59e0b]/30 transition-all duration-300 group shadow-lg hover:shadow-xl hover:shadow-[#f59e0b]/10 cursor-pointer">

@@ -239,7 +239,7 @@
                 <!-- Payment method price cards (product detail only) -->
                 <div class="order-4 lg:order-5">
                 @if($product->final_price > 0)
-                    @include('partials.product-payment-methods', ['product' => $product])
+                    @include('components.product-payment-methods', ['product' => $product])
                 @endif
                 </div>
 
@@ -332,20 +332,20 @@
             <!-- Attributes & Specs: after Add to Cart on mobile; under gallery on desktop -->
             <div class="order-3 lg:col-start-1 lg:row-start-2 space-y-4">
                 @if($product->grouped_attributes && count($product->grouped_attributes) > 0)
-                    <section class="p-2.5 sm:p-3 bg-gradient-to-br from-gray-900/50 to-black/50 rounded border border-gray-800/50" aria-labelledby="product-attributes-heading">
-                        <h2 id="product-attributes-heading" class="text-sm font-semibold text-white mb-2 flex items-center">
-                            <svg class="w-3.5 h-3.5 text-primary-400 mr-1.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <section class="p-4 bg-gradient-to-br from-gray-900/50 to-black/50 rounded-lg border border-gray-800/50" aria-labelledby="product-attributes-heading">
+                        <h2 id="product-attributes-heading" class="text-lg font-semibold text-white mb-3 flex items-center">
+                            <svg class="w-4 h-4 text-primary-400 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
                             </svg>
                             {{ $product->name }} — Product Attributes
                         </h2>
-                        <dl class="grid grid-cols-2 gap-1.5 sm:gap-2">
+                        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             @foreach($product->grouped_attributes as $attributeName => $attributeValues)
-                                <div class="bg-black/20 rounded p-2 border border-gray-700/30 hover:border-primary-500/20 transition-colors">
-                                    <dt class="text-[10px] font-semibold text-primary-400 mb-1 block uppercase tracking-wider">{{ $attributeName }}</dt>
-                                    <dd class="flex flex-wrap gap-1 m-0">
+                                <div class="bg-black/20 rounded-md p-3 border border-gray-700/30 hover:border-primary-500/20 transition-colors">
+                                    <dt class="text-xs font-semibold text-primary-400 mb-2 block uppercase tracking-wider">{{ $attributeName }}</dt>
+                                    <dd class="flex flex-wrap gap-1.5 m-0">
                                         @foreach($attributeValues as $value)
-                                            <span class="inline-block bg-gray-800/50 text-gray-300 text-[11px] font-medium px-1.5 py-0.5 rounded border border-gray-700/30">
+                                            <span class="inline-block bg-gray-800/50 text-gray-300 text-xs font-medium px-2 py-1 rounded border border-gray-700/30">
                                                 {{ $value }}
                                             </span>
                                         @endforeach
@@ -374,20 +374,20 @@
                         $lines = array_filter(array_map('trim', explode("\n", $cleanContent)));
                     @endphp
 
-                    <section class="p-2.5 sm:p-3 bg-gradient-to-br from-gray-900/50 to-black/50 rounded-xl border border-gray-800/50" aria-labelledby="product-specs-heading">
-                        <h2 id="product-specs-heading" class="text-sm font-semibold text-white mb-2 flex items-center">
-                            <svg class="w-3.5 h-3.5 text-primary-400 mr-1.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <section class="p-5 sm:p-6 bg-gradient-to-br from-gray-900/50 to-black/50 rounded-xl border border-gray-800/50" aria-labelledby="product-specs-heading">
+                        <h2 id="product-specs-heading" class="text-xl font-semibold text-white mb-4 flex items-center">
+                            <svg class="w-5 h-5 text-primary-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
                             </svg>
                             {{ $product->name }} — Details &amp; Specifications
                         </h2>
 
-                        <div class="space-y-1.5 text-xs">
+                        <div class="space-y-3">
                             @foreach($lines as $line)
                                 @if(!empty($line))
                                     @if(preg_match('/^\d+\.\s/', $line) || str_starts_with($line, '•'))
-                                        <div class="flex items-start py-1 px-2.5 bg-black/20 rounded border border-gray-700/30">
-                                            <p class="text-gray-300 leading-snug m-0">{{ $line }}</p>
+                                        <div class="flex items-start py-2 px-4 bg-black/20 rounded-lg border border-gray-700/30">
+                                            <p class="text-gray-300 leading-relaxed m-0">{{ $line }}</p>
                                         </div>
                                     @elseif(strpos($line, ':') !== false && strlen($line) < 100)
                                         @php
@@ -396,18 +396,18 @@
                                             $value = isset($parts[1]) ? trim($parts[1]) : '';
                                         @endphp
                                         @if(!empty($value))
-                                            <dl class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 px-2.5 bg-black/20 rounded border border-gray-700/30 m-0">
+                                            <dl class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-3 px-4 bg-black/20 rounded-lg border border-gray-700/30 m-0">
                                                 <dt class="text-gray-400 font-medium mb-1 sm:mb-0">{{ $key }}</dt>
                                                 <dd class="text-white font-semibold sm:text-right m-0">{{ $value }}</dd>
                                             </dl>
                                         @else
-                                            <h3 class="py-1 px-2.5 bg-primary-500/10 rounded border border-primary-500/30 text-primary-400 font-bold text-center text-xs">{{ $key }}</h3>
+                                            <h3 class="py-2 px-4 bg-primary-500/10 rounded-lg border border-primary-500/30 text-primary-400 font-bold text-center text-base">{{ $key }}</h3>
                                         @endif
                                     @elseif(preg_match('/^[A-Z\s]+$/', $line) && strlen($line) < 50)
-                                        <h3 class="py-1 px-2.5 bg-primary-500/10 rounded border border-primary-500/30 text-primary-400 font-bold text-center text-xs">{{ $line }}</h3>
+                                        <h3 class="py-2 px-4 bg-primary-500/10 rounded-lg border border-primary-500/30 text-primary-400 font-bold text-center text-base">{{ $line }}</h3>
                                     @else
-                                        <div class="py-1.5 px-2.5 bg-black/10 rounded border border-gray-700/20">
-                                            <p class="text-gray-300 leading-snug m-0">{{ $line }}</p>
+                                        <div class="py-3 px-4 bg-black/10 rounded-lg border border-gray-700/20">
+                                            <p class="text-gray-300 leading-relaxed m-0">{{ $line }}</p>
                                         </div>
                                     @endif
                                 @endif
@@ -415,15 +415,15 @@
                         </div>
 
                         @if($product->warranty || $product->model)
-                            <dl class="mt-2.5 pt-2.5 text-xs border-t border-gray-700/50 grid grid-cols-2 gap-1.5 sm:gap-2">
+                            <dl class="mt-6 pt-4 border-t border-gray-700/50 grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 @if($product->warranty)
-                                    <div class="flex justify-between items-center py-1.5 px-2.5 bg-black/20 rounded border border-gray-700/30">
+                                    <div class="flex justify-between items-center py-3 px-4 bg-black/20 rounded-lg border border-gray-700/30">
                                         <dt class="text-gray-400 font-medium">Warranty</dt>
                                         <dd class="text-white font-semibold m-0">{{ $product->warranty }}</dd>
                                     </div>
                                 @endif
                                 @if($product->model)
-                                    <div class="flex justify-between items-center py-1.5 px-2.5 bg-black/20 rounded border border-gray-700/30">
+                                    <div class="flex justify-between items-center py-3 px-4 bg-black/20 rounded-lg border border-gray-700/30">
                                         <dt class="text-gray-400 font-medium">Model</dt>
                                         <dd class="text-white font-semibold m-0">{{ $product->model }}</dd>
                                     </div>
@@ -432,22 +432,22 @@
                         @endif
                     </section>
                 @else
-                    <section class="p-2.5 sm:p-3 bg-gradient-to-br from-gray-900/50 to-black/50 rounded-xl border border-gray-800/50" aria-labelledby="product-info-heading">
-                        <h2 id="product-info-heading" class="text-sm font-semibold text-white mb-2 flex items-center">
-                            <svg class="w-3.5 h-3.5 text-primary-400 mr-1.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <section class="p-5 sm:p-6 bg-gradient-to-br from-gray-900/50 to-black/50 rounded-xl border border-gray-800/50" aria-labelledby="product-info-heading">
+                        <h2 id="product-info-heading" class="text-xl font-semibold text-white mb-4 flex items-center">
+                            <svg class="w-5 h-5 text-primary-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                             {{ $product->name }} — Product Information
                         </h2>
-                        <dl class="grid grid-cols-2 gap-1.5 sm:gap-2">
+                        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             @if($product->warranty)
-                                <div class="flex justify-between items-center py-1.5 px-2.5 bg-black/20 rounded border border-gray-700/30">
+                                <div class="flex justify-between items-center py-3 px-4 bg-black/20 rounded-lg border border-gray-700/30">
                                     <dt class="text-gray-400 font-medium">Warranty</dt>
                                     <dd class="text-white font-semibold m-0">{{ $product->warranty }}</dd>
                                 </div>
                             @endif
                             @if($product->model)
-                                <div class="flex justify-between items-center py-1.5 px-2.5 bg-black/20 rounded border border-gray-700/30">
+                                <div class="flex justify-between items-center py-3 px-4 bg-black/20 rounded-lg border border-gray-700/30">
                                     <dt class="text-gray-400 font-medium">Model</dt>
                                     <dd class="text-white font-semibold m-0">{{ $product->model }}</dd>
                                 </div>

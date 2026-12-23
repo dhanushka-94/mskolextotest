@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'MSK COMPUTERS - Brand New Laptops & PC Builds | Sri Lanka')
-@section('description', 'Buy brand new laptops and custom PC builds in Sri Lanka at MSK Computers. Warranty-backed gaming & office PCs, island-wide delivery, plus Baseus and Ugreen accessories.')
-@section('keywords', 'brand new laptops Sri Lanka, brand new PC build, gaming PC Sri Lanka, custom PC build, MSK Computers, ASUS Sri Lanka, ASUS ROG Sri Lanka, laptop shop Sri Lanka, Baseus Sri Lanka, Ugreen Sri Lanka, computer store Ragama')
-@section('og_title', 'MSK COMPUTERS - Brand New Laptops & PC Builds | Sri Lanka')
-@section('og_description', 'Shop brand new laptops and ready PC builds at MSK Computers Sri Lanka — warranty, expert support, island-wide delivery. Also Baseus & Ugreen accessories.')
+@section('title', 'MSK COMPUTERS - Laptops & PC Builds | Computer Store Sri Lanka')
+@section('description', 'Buy brand-new and used laptops and custom PC builds in Sri Lanka at MSK Computers. Gaming PCs, student & business notebooks, warranty support — plus Baseus and Ugreen accessories.')
+@section('keywords', 'MSK Computers, laptops Sri Lanka, PC builds Sri Lanka, gaming laptop, brand new laptop, used laptop, gaming PC, custom PC build, ASUS Sri Lanka, ASUS ROG Sri Lanka, Republic of Gamers Sri Lanka, ASUS professional, ASUS consumer, Baseus Sri Lanka, Ugreen Sri Lanka, Ragama computer store')
+@section('og_title', 'MSK COMPUTERS - Laptops & PC Builds | Sri Lanka')
+@section('og_description', 'Shop laptops and custom PC builds at MSK Computers Sri Lanka — brand-new and used options with MSK warranty support. Also Baseus and Ugreen accessories.')
 @section('og_type', 'website')
 
 @section('content')
@@ -81,159 +81,83 @@
 
 </section>
 
-@php
-    $laptopsPromoUrl = route('categories.show', 'brand-new-laptop');
-    $pcBuildPromoUrl = route('categories.show', 'brand-new-pc-build');
-@endphp
-
-{{-- Promo sections: Brand New Laptops + PC Build (SEO / collections) --}}
-<section class="py-10 md:py-14 bg-gradient-to-b from-black via-[#0c0c0e] to-black border-b border-gray-800/40" aria-labelledby="top-collections-heading">
+<!-- Core categories: Laptops & PC Builds (semantic / SEO) -->
+<section class="py-8 md:py-12 bg-gradient-to-b from-black via-[#111] to-black border-y border-gray-800/40" aria-labelledby="core-categories-heading">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <header class="text-center mb-8 md:mb-10">
-            <h2 id="top-collections-heading" class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2">
-                Brand New Laptops &amp; PC Builds in Sri Lanka
-            </h2>
-            <p class="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto">
-                Shop <strong class="text-gray-300">brand new laptops</strong> and <strong class="text-gray-300">custom PC builds</strong> at MSK Computers — warranty-backed, island-wide delivery, and expert support.
+            <h1 id="core-categories-heading" class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2">
+                Shop <span class="text-[#3b82f6]">Laptops</span> &amp; <span class="text-[#f59e0b]">PC Builds</span> in Sri Lanka
+            </h1>
+            <p class="text-sm sm:text-base text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                Find brand-new and used <strong class="text-gray-300">laptops</strong> and custom <strong class="text-gray-300">PC builds</strong> at MSK Computers — gaming, study, and office setups with MSK warranty support and expert help.
             </p>
         </header>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6">
-            {{-- Brand New Laptops --}}
-            <article class="group relative overflow-hidden rounded-2xl border border-blue-500/30 bg-gradient-to-br from-blue-500/15 via-[#12141a] to-black p-6 sm:p-8 transition-all duration-300 hover:border-blue-400/50 hover:shadow-xl hover:shadow-blue-500/10"
-                     itemscope itemtype="https://schema.org/CollectionPage">
-                <meta itemprop="name" content="Brand New Laptops — MSK Computers Sri Lanka">
-                <link itemprop="url" href="{{ $laptopsPromoUrl }}">
-                <meta itemprop="inLanguage" content="en-LK">
+        <div class="grid md:grid-cols-2 gap-5 md:gap-8">
+            @foreach($coreShowcase as $item)
+                @php
+                    $isLaptop = $item['key'] === 'laptop';
+                    $isPcBuild = $item['key'] === 'pc-build';
+                @endphp
+                <article class="rounded-2xl border overflow-hidden transition-shadow duration-300 hover:shadow-xl {{ $isLaptop ? 'border-[#3b82f6]/40 bg-gradient-to-br from-[#3b82f6]/10 via-[#1a1a1c] to-black' : 'border-[#f59e0b]/40 bg-gradient-to-br from-[#f59e0b]/10 via-[#1a1a1c] to-black' }}"
+                         itemscope itemtype="https://schema.org/CollectionPage">
+                    <meta itemprop="name" content="{{ $item['name'] }} — MSK Computers Sri Lanka">
+                    <link itemprop="url" href="{{ $item['url'] }}">
 
-                <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-blue-500/20 blur-3xl group-hover:bg-blue-500/30 transition-colors pointer-events-none" aria-hidden="true"></div>
-                <div class="absolute -bottom-10 -left-6 w-36 h-36 rounded-full bg-blue-600/10 blur-2xl pointer-events-none" aria-hidden="true"></div>
-
-                <div class="relative z-10 flex gap-4 sm:gap-5 mb-5">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center flex-shrink-0" aria-hidden="true">
-                        <svg class="w-7 h-7 sm:w-8 sm:h-8 text-blue-300" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M4,6H20V16H4M20,18A2,2 0 0,0 22,16V6C22,4.89 21.1,4 20,4H4C2.89,4 2,4.89 2,6V16A2,2 0 0,0 4,18H1V20H23V18H20Z"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-semibold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30 mb-2">
-                            Laptops Collection
-                        </span>
-                        <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-white group-hover:text-blue-300 transition-colors">
-                            <a href="{{ $laptopsPromoUrl }}" class="hover:underline">
-                                Brand New Laptops
+                    <div class="p-5 md:p-7 flex flex-col sm:flex-row sm:items-start gap-4 md:gap-6">
+                        <div class="flex-shrink-0 flex items-center justify-center sm:block">
+                            <a href="{{ $item['url'] }}"
+                               class="flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-2xl border {{ $isLaptop ? 'bg-[#3b82f6]/15 border-[#3b82f6]/40 text-[#60a5fa]' : 'bg-[#f59e0b]/15 border-[#f59e0b]/40 text-[#fbbf24]' }}"
+                               title="{{ $isLaptop ? 'Browse laptops at MSK Computers' : 'Browse PC builds at MSK Computers' }}">
+                                @if($isLaptop)
+                                    <svg class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M4,6H20V16H4M20,18A2,2 0 0,0 22,16V6C22,4.89 21.1,4 20,4H4C2.89,4 2,4.89 2,6V16A2,2 0 0,0 4,18H1V20H23V18H20Z"/>
+                                    </svg>
+                                    <span class="sr-only">Laptops</span>
+                                @else
+                                    <svg class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M21,16V4H3V16H21M21,2A2,2 0 0,1 23,4V16A2,2 0 0,1 21,18H14L16,21V22H8V21L10,18H3A2,2 0 0,1 1,16V4A2,2 0 0,1 3,2H21Z"/>
+                                    </svg>
+                                    <span class="sr-only">PC Builds</span>
+                                @endif
                             </a>
-                        </h3>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+                            <h2 class="text-xl md:text-2xl font-bold mb-2">
+                                <a href="{{ $item['url'] }}" class="{{ $isLaptop ? 'text-[#93c5fd] hover:text-[#60a5fa]' : 'text-[#fcd34d] hover:text-[#fbbf24]' }} transition-colors">
+                                    {{ $isLaptop ? 'Laptops' : 'PC Builds' }} <span class="text-gray-500 font-normal text-base">— Sri Lanka</span>
+                                </a>
+                            </h2>
+                            @if($isLaptop)
+                                <p class="text-sm text-gray-400 leading-relaxed mb-4" itemprop="description">
+                                    Brand-new and used laptops for gaming, students, and professionals — ASUS, Acer, HP, Lenovo, and more with MSK warranty. <a href="{{ $item['url'] }}" class="text-[#60a5fa] hover:underline font-medium">Shop all laptops</a>.
+                                </p>
+                            @else
+                                <p class="text-sm text-gray-400 leading-relaxed mb-4" itemprop="description">
+                                    Custom and ready-made PC builds for gaming, content creation, and office work — assembled and tested by MSK Computers. <a href="{{ $item['url'] }}" class="text-[#fbbf24] hover:underline font-medium">Shop all PC builds</a>.
+                                </p>
+                            @endif
+
+                            @if(!empty($item['subcategories']))
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Browse by type</p>
+                                    <ul class="flex flex-wrap gap-2" role="list">
+                                        @foreach($item['subcategories'] as $sub)
+                                            <li>
+                                                <a href="{{ $sub['url'] }}"
+                                                   class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-colors {{ $isLaptop ? 'bg-[#3b82f6]/15 text-[#bfdbfe] border border-[#3b82f6]/30 hover:bg-[#3b82f6]/25' : 'bg-[#f59e0b]/15 text-[#fde68a] border border-[#f59e0b]/30 hover:bg-[#f59e0b]/25' }}">
+                                                    {{ $sub['name'] }}
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+                        </div>
                     </div>
-                </div>
-
-                <p class="relative z-10 text-sm sm:text-base text-gray-400 leading-relaxed mb-5" itemprop="description">
-                    Buy <a href="{{ $laptopsPromoUrl }}" class="text-blue-300 hover:underline font-medium">brand new laptops in Sri Lanka</a> for students, professionals, and gamers. Sealed units with warranty — from everyday productivity to high-performance machines at MSK Computers.
-                </p>
-
-                <ul class="relative z-10 space-y-2.5 mb-5 text-sm text-gray-300" role="list">
-                    <li class="flex items-start gap-2.5">
-                        <svg class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                        <span>Brand-new sealed units with manufacturer / local warranty</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <svg class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                        <span>Options for office, study, creative work, and gaming</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <svg class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                        <span>Expert advice on CPU, RAM, storage &amp; display choices</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <svg class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                        <span>Island-wide delivery &amp; after-sales support</span>
-                    </li>
-                </ul>
-
-                <div class="relative z-10 flex flex-wrap gap-2 mb-6" aria-label="Laptop categories">
-                    <span class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-blue-500/10 text-blue-200 border border-blue-500/25">Student laptops</span>
-                    <span class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-blue-500/10 text-blue-200 border border-blue-500/25">Office laptops</span>
-                    <span class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-blue-500/10 text-blue-200 border border-blue-500/25">Gaming laptops</span>
-                    <span class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-blue-500/10 text-blue-200 border border-blue-500/25">Warranty</span>
-                </div>
-
-                <a href="{{ $laptopsPromoUrl }}"
-                   class="relative z-10 inline-flex items-center justify-center w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-bold bg-blue-500 text-white hover:bg-blue-400 transition-colors shadow-lg shadow-blue-500/20"
-                   title="Browse brand new laptops at MSK Computers Sri Lanka">
-                    Browse Brand New Laptops
-                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                    </svg>
-                </a>
-            </article>
-
-            {{-- Brand New PC Build --}}
-            <article class="group relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/15 via-[#1a1610] to-black p-6 sm:p-8 transition-all duration-300 hover:border-amber-400/50 hover:shadow-xl hover:shadow-amber-500/10"
-                     itemscope itemtype="https://schema.org/CollectionPage">
-                <meta itemprop="name" content="Brand New PC Build — MSK Computers Sri Lanka">
-                <link itemprop="url" href="{{ $pcBuildPromoUrl }}">
-                <meta itemprop="inLanguage" content="en-LK">
-
-                <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-amber-500/20 blur-3xl group-hover:bg-amber-500/30 transition-colors pointer-events-none" aria-hidden="true"></div>
-                <div class="absolute -bottom-10 -left-6 w-36 h-36 rounded-full bg-amber-600/10 blur-2xl pointer-events-none" aria-hidden="true"></div>
-
-                <div class="relative z-10 flex gap-4 sm:gap-5 mb-5">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center flex-shrink-0" aria-hidden="true">
-                        <svg class="w-7 h-7 sm:w-8 sm:h-8 text-amber-300" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M21,16V4H3V16H21M21,2A2,2 0 0,1 23,4V16A2,2 0 0,1 21,18H14L16,21V22H8V21L10,18H3A2,2 0 0,1 1,16V4A2,2 0 0,1 3,2H21Z"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-semibold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-2">
-                            Desktop Builds
-                        </span>
-                        <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-white group-hover:text-amber-300 transition-colors">
-                            <a href="{{ $pcBuildPromoUrl }}" class="hover:underline">
-                                Brand New PC Build
-                            </a>
-                        </h3>
-                    </div>
-                </div>
-
-                <p class="relative z-10 text-sm sm:text-base text-gray-400 leading-relaxed mb-5" itemprop="description">
-                    Order a <a href="{{ $pcBuildPromoUrl }}" class="text-amber-300 hover:underline font-medium">brand new PC build in Sri Lanka</a> for gaming, content creation, or office work. Custom specs, clean assembly, and tested performance from MSK Computers.
-                </p>
-
-                <ul class="relative z-10 space-y-2.5 mb-5 text-sm text-gray-300" role="list">
-                    <li class="flex items-start gap-2.5">
-                        <svg class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                        <span>Custom builds for gaming, streaming &amp; productivity</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <svg class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                        <span>Quality parts — CPU, GPU, RAM, storage &amp; cooling</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <svg class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                        <span>Assembled &amp; tested by MSK technicians</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <svg class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                        <span>Warranty coverage &amp; upgrade-friendly setups</span>
-                    </li>
-                </ul>
-
-                <div class="relative z-10 flex flex-wrap gap-2 mb-6" aria-label="PC build categories">
-                    <span class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-amber-500/10 text-amber-200 border border-amber-500/25">Gaming PC</span>
-                    <span class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-amber-500/10 text-amber-200 border border-amber-500/25">Streaming PC</span>
-                    <span class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-amber-500/10 text-amber-200 border border-amber-500/25">Office PC</span>
-                    <span class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-amber-500/10 text-amber-200 border border-amber-500/25">Custom specs</span>
-                </div>
-
-                <a href="{{ $pcBuildPromoUrl }}"
-                   class="relative z-10 inline-flex items-center justify-center w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-bold bg-amber-500 text-black hover:bg-amber-400 transition-colors shadow-lg shadow-amber-500/20"
-                   title="Browse brand new PC builds at MSK Computers Sri Lanka">
-                    Browse Brand New PC Builds
-                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                    </svg>
-                </a>
-            </article>
+                </article>
+            @endforeach
         </div>
     </div>
 </section>
@@ -708,38 +632,25 @@
 
 @push('structured_data')
 @php
-    $laptopsUrl = route('categories.show', 'brand-new-laptop');
-    $pcBuildUrl = route('categories.show', 'brand-new-pc-build');
-
-    $collectionsLd = [
+    $coreListLd = [
         '@context' => 'https://schema.org',
         '@type' => 'ItemList',
-        'name' => 'Brand New Laptops and PC Builds — MSK Computers Sri Lanka',
-        'description' => 'Shop brand new laptops and custom PC builds with warranty and island-wide delivery at MSK Computers Sri Lanka.',
-        'numberOfItems' => 2,
-        'itemListElement' => [
-            [
-                '@type' => 'ListItem',
-                'position' => 1,
-                'item' => [
-                    '@type' => 'CollectionPage',
-                    'name' => 'Brand New Laptops — MSK Computers Sri Lanka',
-                    'description' => 'Buy brand new sealed laptops in Sri Lanka for study, office, and gaming with warranty and expert support.',
-                    'url' => $laptopsUrl,
-                ],
-            ],
-            [
-                '@type' => 'ListItem',
-                'position' => 2,
-                'item' => [
-                    '@type' => 'CollectionPage',
-                    'name' => 'Brand New PC Build — MSK Computers Sri Lanka',
-                    'description' => 'Custom brand new PC builds in Sri Lanka for gaming, streaming, and office — assembled and tested by MSK.',
-                    'url' => $pcBuildUrl,
-                ],
-            ],
-        ],
+        'name' => 'Laptops and PC Builds — MSK Computers Sri Lanka',
+        'description' => 'Shop brand-new and used laptops and custom PC builds at MSK Computers in Sri Lanka.',
+        'numberOfItems' => count($coreShowcase),
+        'itemListElement' => [],
     ];
+    foreach ($coreShowcase as $i => $c) {
+        $coreListLd['itemListElement'][] = [
+            '@type' => 'ListItem',
+            'position' => $i + 1,
+            'item' => [
+                '@type' => 'WebPage',
+                'name' => ($c['key'] === 'laptop' ? 'Laptops' : 'PC Builds') . ' — MSK Computers',
+                'url' => $c['url'],
+            ],
+        ];
+    }
 
     $brandListLd = [
         '@context' => 'https://schema.org',
@@ -760,31 +671,8 @@
             ],
         ];
     }
-    $webPageLd = [
-        '@context' => 'https://schema.org',
-        '@type' => 'WebPage',
-        'name' => 'MSK COMPUTERS - Brand New Laptops & PC Builds | Sri Lanka',
-        'description' => 'Buy brand new laptops and custom PC builds in Sri Lanka at MSK Computers. Warranty-backed gaming and office PCs, island-wide delivery, plus Baseus and Ugreen accessories.',
-        'url' => url('/'),
-        'isPartOf' => [
-            '@type' => 'WebSite',
-            'name' => 'MSK Computers',
-            'url' => url('/'),
-        ],
-        'about' => [
-            [
-                '@type' => 'Thing',
-                'name' => 'Brand New Laptops',
-            ],
-            [
-                '@type' => 'Thing',
-                'name' => 'Custom PC Build',
-            ],
-        ],
-    ];
 @endphp
-<script type="application/ld+json">{!! json_encode($webPageLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
-<script type="application/ld+json">{!! json_encode($collectionsLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($coreListLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 <script type="application/ld+json">{!! json_encode($brandListLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endpush
 
