@@ -1,73 +1,306 @@
 @extends('layouts.app')
 
-@section('title', $product->name . ' - MSK COMPUTERS')
-@section('description', $product->details ? Str::limit(strip_tags($product->details), 160) : $product->name . ' - Premium computer hardware at MSK Computers. ' . ($product->category ? $product->category->name : '') . ' with warranty and quality assurance.')
-@section('keywords', $product->name . ', ' . ($product->category ? $product->category->name : '') . ', MSK Computers, computer hardware, Sri Lanka, ' . ($product->code ? $product->code : ''))
-@section('og_title', $product->name . ' - LKR ' . number_format($product->final_price, 2) . ' at MSK COMPUTERS')
-@section('og_description', $product->details ? Str::limit(strip_tags($product->details), 200) : 'Premium ' . $product->name . ' available at MSK Computers with warranty and quality assurance.')
-@section('og_image', $product->main_image)
+@php
+    $catalogRouteParams = (isset($catalogSource) && $catalogSource === 'laptopexpert') ? ['catalog' => 'laptopexpert'] : [];
+    $seoCategory = $listingCategory ?? $product->category;
+    $seoCategoryName = $seoCategory->name ?? ($product->category->name ?? 'Computer Hardware');
+    $seoCategorySlug = $seoCategory ? ($seoCategory->slug ?: $seoCategory->id) : ($product->category->slug ?? $product->category_id);
+    $productUrl = route('products.show', array_merge([
+        'category' => $seoCategorySlug,
+        'product' => $product->slug ?: $product->id,
+    ], $catalogRouteParams));
+    $categoryUrl = route('categories.show', array_merge(['category' => $seoCategorySlug], $catalogRouteParams));
+
+    $seoDescSource = $product->details
+        ?: ($product->description ?? null)
+        ?: ($product->product_details ?? null);
+    $seoDescription = $seoDescSource
+        ? Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags(html_entity_decode($seoDescSource)))), 155)
+        : ($product->name . ' for sale in Sri Lanka at MSK Computers. ' . $seoCategoryName . ' with warranty, island-wide delivery, and expert support.');
+
+    $priceLabel = $product->final_price > 0
+        ? 'LKR ' . number_format($product->final_price, 0)
+        : 'Contact for Price';
+    $seoTitle = $product->name . ' | ' . $priceLabel . ' | MSK Computers Sri Lanka';
+    $seoKeywords = implode(', ', array_filter([
+        $product->name,
+        $product->code,
+        $seoCategoryName,
+        optional($product->subcategory)->name,
+        'buy ' . Str::limit($product->name, 40),
+        'MSK Computers',
+        'Sri Lanka',
+        'computer hardware',
+        'warranty',
+    ]));
+
+    $ogImage = $product->main_image ?: asset('msk-computers-logo-color.png');
+    if ($ogImage && !Str::startsWith($ogImage, ['http://', 'https://'])) {
+        $ogImage = url($ogImage);
+    }
+
+    $inStock = method_exists($product, 'shelfQuantity')
+        ? $product->shelfQuantity() > 0
+        : (($product->stock_quantity ?? $product->quantity ?? 0) > 0);
+    if ($product->status && in_array($product->status->status_name, ['Coming Soon', 'Pre Order'], true)) {
+        $availabilitySchema = 'https://schema.org/PreOrder';
+        $availabilityLabel = $product->status->status_name;
+    } elseif ($inStock) {
+        $availabilitySchema = 'https://schema.org/InStock';
+        $availabilityLabel = 'In Stock';
+    } else {
+        $availabilitySchema = 'https://schema.org/OutOfStock';
+        $availabilityLabel = 'Out of Stock';
+    }
+@endphp
+
+@section('title', $seoTitle)
+@section('description', $seoDescription)
+@section('keywords', $seoKeywords)
+@section('og_title', $product->name . ' - ' . $priceLabel . ' | MSK Computers')
+@section('og_description', $seoDescription)
 @section('og_type', 'product')
+@section('canonical_url', $productUrl)
+
+@push('head_meta')
+    @if($product->final_price > 0)
+        <meta property="product:price:amount" content="{{ number_format($product->final_price, 2, '.', '') }}">
+        <meta property="product:price:currency" content="LKR">
+    @endif
+    <meta property="product:availability" content="{{ $availabilityLabel }}">
+    <meta property="product:brand" content="MSK Computers">
+    <meta property="product:retailer_item_id" content="{{ $product->code ?: $product->id }}">
+    @if($product->code)
+        <meta name="sku" content="{{ $product->code }}">
+    @endif
+@endpush
 
 @section('content')
 <!-- Product Details -->
 <section class="py-6 sm:py-12 bg-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">
-            <!-- Product Images -->
-            <div class="p-3 sm:p-6 bg-gradient-to-br from-gray-900 to-black rounded-xl border border-gray-800 relative">
-                <!-- Main Image -->
-                <div class="mb-4 sm:mb-6 p-2 sm:p-4 bg-black/30 rounded-xl border border-gray-700/50 relative">
-                    <img id="mainImage" 
-                         src="{{ $product->images[0] ?? 'https://via.placeholder.com/600x400?text=No+Image' }}" 
-                         alt="{{ $product->name }}" 
-                         class="w-full h-48 sm:h-64 md:h-80 lg:h-96 object-contain rounded-lg shadow-2xl p-2 sm:p-4 bg-white/5 backdrop-blur-sm">
+            <!-- Product Images + Attributes / Specs (left column) -->
+            <div class="space-y-4 sm:space-y-6 min-w-0">
+                <div class="p-3 sm:p-6 bg-gradient-to-br from-gray-900 to-black rounded-xl border border-gray-800 relative">
+                    <!-- Main Image -->
+                    <div class="mb-4 sm:mb-6 p-2 sm:p-4 bg-black/30 rounded-xl border border-gray-700/50 relative">
+                        <img id="mainImage" 
+                             src="{{ $product->images[0] ?? 'https://via.placeholder.com/600x400?text=No+Image' }}" 
+                             alt="{{ $product->name }} for sale at MSK Computers Sri Lanka"
+                             title="{{ $product->name }}"
+                             width="800"
+                             height="600"
+                             itemprop="image"
+                             class="w-full h-48 sm:h-64 md:h-80 lg:h-96 object-contain rounded-lg shadow-2xl p-2 sm:p-4 bg-white/5 backdrop-blur-sm">
+                        
+                        <!-- Christmas Sale Badge Overlay -->
+                        @if(isset($isChristmasActive) && $isChristmasActive && $product->is_on_sale)
+                            <div class="christmas-sale-badge">
+                                <img src="{{ asset('images/christmas-sale-badge.png') }}" alt="Christmas Sale">
+                            </div>
+                        @endif
+                    </div>
                     
-                    <!-- Christmas Sale Badge Overlay -->
-                    @if(isset($isChristmasActive) && $isChristmasActive && $product->is_on_sale)
-                        <div class="christmas-sale-badge">
-                            <img src="{{ asset('images/christmas-sale-badge.png') }}" alt="Christmas Sale">
+                    <!-- Thumbnail Images -->
+                    @if(count($product->images) > 1)
+                        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3 p-1 sm:p-2">
+                            @foreach($product->images as $index => $image)
+                                <div class="p-1 sm:p-2 bg-black/20 rounded-lg border border-gray-700/30 hover:border-primary-500/50 transition-all">
+                                    <img src="{{ $image }}" 
+                                         alt="{{ $product->name }} — photo {{ $index + 1 }} | MSK Computers"
+                                         loading="lazy"
+                                         class="w-full h-12 sm:h-16 md:h-20 object-contain rounded cursor-pointer hover:opacity-80 transition-opacity p-1 bg-white/5 {{ $index === 0 ? 'ring-2 ring-primary-500' : '' }}"
+                                         onclick="changeMainImage('{{ $image }}', this)">
+                                </div>
+                            @endforeach
                         </div>
                     @endif
                 </div>
-                
-                <!-- Thumbnail Images -->
-                @if(count($product->images) > 1)
-                    <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3 p-1 sm:p-2">
-                        @foreach($product->images as $index => $image)
-                            <div class="p-1 sm:p-2 bg-black/20 rounded-lg border border-gray-700/30 hover:border-primary-500/50 transition-all">
-                                <img src="{{ $image }}" 
-                                     alt="{{ $product->name }} - Image {{ $index + 1 }}"
-                                     class="w-full h-12 sm:h-16 md:h-20 object-contain rounded cursor-pointer hover:opacity-80 transition-opacity p-1 bg-white/5 {{ $index === 0 ? 'ring-2 ring-primary-500' : '' }}"
-                                     onclick="changeMainImage('{{ $image }}', this)">
+
+                <!-- Product Attributes (under image) -->
+                @if($product->grouped_attributes && count($product->grouped_attributes) > 0)
+                    <div class="p-2.5 sm:p-3 bg-gradient-to-br from-gray-900/50 to-black/50 rounded-lg border border-gray-800/50">
+                        <h3 class="text-sm font-semibold text-white mb-2 flex items-center">
+                            <svg class="w-3.5 h-3.5 text-primary-400 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                            </svg>
+                            Product Attributes
+                        </h3>
+                        <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
+                            @foreach($product->grouped_attributes as $attributeName => $attributeValues)
+                                <div class="bg-black/20 rounded p-2 border border-gray-700/30 hover:border-primary-500/20 transition-colors">
+                                    <span class="text-[10px] font-semibold text-primary-400 mb-1 block uppercase tracking-wider leading-tight">{{ $attributeName }}</span>
+                                    <div class="flex flex-wrap gap-1">
+                                        @foreach($attributeValues as $value)
+                                            <span class="inline-block bg-gray-800/50 text-gray-300 text-[11px] font-medium px-1.5 py-0.5 rounded border border-gray-700/30 hover:bg-gray-700/50 transition-colors leading-tight">
+                                                {{ $value }}
+                                            </span>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
+                <!-- Product Details & Specifications (under image) -->
+                @if($product->product_details && trim(strip_tags($product->product_details)))
+                    @php
+                        $htmlContent = $product->product_details;
+                        $htmlContent = str_replace(['<p>', '<div>'], '', $htmlContent);
+                        $htmlContent = str_replace(['</p>', '</div>'], "\n", $htmlContent);
+                        $htmlContent = str_replace('<br>', "\n", $htmlContent);
+                        $htmlContent = str_replace('<br/>', "\n", $htmlContent);
+                        $htmlContent = str_replace('<br />', "\n", $htmlContent);
+                        $htmlContent = str_replace('<ul>', "\n", $htmlContent);
+                        $htmlContent = str_replace('</ul>', "\n", $htmlContent);
+                        $htmlContent = str_replace('<li>', "• ", $htmlContent);
+                        $htmlContent = str_replace('</li>', "\n", $htmlContent);
+                        $cleanContent = strip_tags($htmlContent);
+                        $cleanContent = html_entity_decode($cleanContent);
+                        $cleanContent = preg_replace('/\n\s*\n/', "\n\n", $cleanContent);
+                        $cleanContent = preg_replace('/\n{3,}/', "\n\n", $cleanContent);
+                        $cleanContent = trim($cleanContent);
+                        $lines = explode("\n", $cleanContent);
+                        $lines = array_filter(array_map('trim', $lines));
+                    @endphp
+                    
+                    <div class="p-2.5 sm:p-3 bg-gradient-to-br from-gray-900/50 to-black/50 rounded-lg border border-gray-800/50">
+                        <h3 class="text-sm font-semibold text-white mb-2 flex items-center">
+                            <svg class="w-3.5 h-3.5 text-primary-400 mr-1.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                            </svg>
+                            Product Details & Specifications
+                        </h3>
+                        
+                        <div class="space-y-1.5">
+                            @foreach($lines as $line)
+                                @if(!empty($line))
+                                    @if(preg_match('/^\d+\.\s/', $line) || str_starts_with($line, '•'))
+                                        <div class="flex items-start py-1.5 px-2 sm:px-2.5 bg-black/20 rounded border border-gray-700/30 hover:border-primary-500/30 transition-colors">
+                                            <div class="text-gray-300 text-xs leading-snug">{{ $line }}</div>
+                                        </div>
+                                    @elseif(strpos($line, ':') !== false && strlen($line) < 100)
+                                        @php
+                                            $parts = explode(':', $line, 2);
+                                            $key = trim($parts[0]);
+                                            $value = isset($parts[1]) ? trim($parts[1]) : '';
+                                        @endphp
+                                        @if(!empty($value))
+                                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 px-2 sm:px-2.5 bg-black/20 rounded border border-gray-700/30 hover:border-primary-500/30 transition-colors gap-0.5">
+                                                <span class="text-gray-400 text-xs font-medium">{{ $key }}:</span>
+                                                <span class="text-white text-xs font-semibold sm:text-right break-words">{{ $value }}</span>
+                                            </div>
+                                        @else
+                                            <div class="py-1 px-2 sm:px-2.5 bg-primary-500/10 rounded border border-primary-500/30">
+                                                <div class="text-primary-400 font-semibold text-center text-xs">{{ $key }}</div>
+                                            </div>
+                                        @endif
+                                    @elseif(preg_match('/^[A-Z\s]+$/', $line) && strlen($line) < 50)
+                                        <div class="py-1 px-2 sm:px-2.5 bg-primary-500/10 rounded border border-primary-500/30">
+                                            <div class="text-primary-400 font-semibold text-center text-xs">{{ $line }}</div>
+                                        </div>
+                                    @else
+                                        <div class="py-1.5 px-2 sm:px-2.5 bg-black/10 rounded border border-gray-700/20">
+                                            <div class="text-gray-300 text-xs leading-snug">{{ $line }}</div>
+                                        </div>
+                                    @endif
+                                @endif
+                            @endforeach
+                        </div>
+                        
+                        @if($product->warranty || $product->model)
+                            <div class="mt-2.5 pt-2.5 border-t border-gray-700/50">
+                                <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
+                                    @if($product->warranty)
+                                        <div class="flex justify-between items-center py-1.5 px-2 sm:px-2.5 bg-black/20 rounded border border-gray-700/30 gap-1">
+                                            <span class="text-gray-400 text-xs font-medium">Warranty:</span>
+                                            <span class="text-white text-xs font-semibold text-right">{{ $product->warranty }}</span>
+                                        </div>
+                                    @endif
+                                    @if($product->model)
+                                        <div class="flex justify-between items-center py-1.5 px-2 sm:px-2.5 bg-black/20 rounded border border-gray-700/30 gap-1">
+                                            <span class="text-gray-400 text-xs font-medium">Model:</span>
+                                            <span class="text-white text-xs font-semibold text-right">{{ $product->model }}</span>
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
-                        @endforeach
+                        @endif
+                    </div>
+                @else
+                    <div class="p-2.5 sm:p-3 bg-gradient-to-br from-gray-900/50 to-black/50 rounded-lg border border-gray-800/50">
+                        <h3 class="text-sm font-semibold text-white mb-2 flex items-center">
+                            <svg class="w-3.5 h-3.5 text-primary-400 mr-1.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Product Information
+                        </h3>
+                        <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
+                            @if($product->warranty)
+                                <div class="flex justify-between items-center py-1.5 px-2 sm:px-2.5 bg-black/20 rounded border border-gray-700/30 gap-1">
+                                    <span class="text-gray-400 text-xs font-medium">Warranty:</span>
+                                    <span class="text-white text-xs font-semibold text-right">{{ $product->warranty }}</span>
+                                </div>
+                            @endif
+                            @if($product->model)
+                                <div class="flex justify-between items-center py-1.5 px-2 sm:px-2.5 bg-black/20 rounded border border-gray-700/30 gap-1">
+                                    <span class="text-gray-400 text-xs font-medium">Model:</span>
+                                    <span class="text-white text-xs font-semibold text-right">{{ $product->model }}</span>
+                                </div>
+                            @endif
+                        </div>
                     </div>
                 @endif
             </div>
 
             <!-- Product Info -->
-            <div>
+            <div itemscope itemtype="https://schema.org/Product">
+                <meta itemprop="sku" content="{{ $product->code ?: $product->id }}">
+                <meta itemprop="mpn" content="{{ $product->code ?: $product->id }}">
+                <meta itemprop="url" content="{{ $productUrl }}">
+                <link itemprop="image" href="{{ $ogImage }}">
+                @if($seoCategoryName)
+                    <meta itemprop="category" content="{{ $seoCategoryName }}">
+                @endif
+                <div itemprop="brand" itemscope itemtype="https://schema.org/Brand" class="hidden">
+                    <meta itemprop="name" content="MSK Computers">
+                </div>
+
                 <!-- Breadcrumb -->
-                <nav class="text-sm mb-4">
+                <nav class="text-sm mb-4" aria-label="Breadcrumb">
                     <!-- Desktop Breadcrumb -->
-                    <ol class="hidden sm:flex items-center space-x-2 text-gray-400">
-                        <li><a href="{{ route('home') }}" class="hover:text-primary-400 transition-colors">Home</a></li>
-                        <li>/</li>
-                        <li><a href="{{ route('products.index') }}" class="hover:text-primary-400 transition-colors">Products</a></li>
-                        <li>/</li>
-                        <li><a href="{{ route('categories.show', $product->category->slug ?: $product->category->id) }}" class="hover:text-primary-400 transition-colors">{{ $product->category->name }}</a></li>
-                        <li>/</li>
-                        <li class="text-gray-500">{{ $product->name }}</li>
+                    <ol class="hidden sm:flex items-center space-x-2 text-gray-400" itemscope itemtype="https://schema.org/BreadcrumbList">
+                        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                            <a href="{{ route('home') }}" class="hover:text-primary-400 transition-colors" itemprop="item"><span itemprop="name">Home</span></a>
+                            <meta itemprop="position" content="1">
+                        </li>
+                        <li aria-hidden="true">/</li>
+                        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                            <a href="{{ route('products.index') }}" class="hover:text-primary-400 transition-colors" itemprop="item"><span itemprop="name">Products</span></a>
+                            <meta itemprop="position" content="2">
+                        </li>
+                        <li aria-hidden="true">/</li>
+                        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                            <a href="{{ $categoryUrl }}" class="hover:text-primary-400 transition-colors" itemprop="item"><span itemprop="name">{{ $seoCategoryName }}</span></a>
+                            <meta itemprop="position" content="3">
+                        </li>
+                        <li aria-hidden="true">/</li>
+                        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="text-gray-500 truncate max-w-[12rem] md:max-w-xs">
+                            <span itemprop="name">{{ $product->name }}</span>
+                            <meta itemprop="position" content="4">
+                        </li>
                     </ol>
                     
                     <!-- Mobile Breadcrumb -->
                     <div class="sm:hidden">
                         <div class="flex items-center gap-2 mb-2">
-                            <a href="{{ route('categories.show', $product->category->slug ?: $product->category->id) }}" class="inline-flex items-center gap-1 text-gray-400 hover:text-primary-400 transition-colors">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <a href="{{ $categoryUrl }}" class="inline-flex items-center gap-1 text-gray-400 hover:text-primary-400 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                                 </svg>
-                                <span class="text-xs font-medium">{{ $product->category->name }}</span>
+                                <span class="text-xs font-medium">{{ $seoCategoryName }}</span>
                             </a>
                         </div>
                         <div class="text-xs text-gray-500 leading-relaxed">
@@ -79,7 +312,7 @@
                 <!-- Product Title -->
                 <div class="mb-4 sm:mb-6">
                     <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-3">
-                        <span class="text-sm text-primary-400 font-medium">{{ $product->category->name }}</span>
+                        <a href="{{ $categoryUrl }}" class="text-sm text-primary-400 font-medium hover:underline">{{ $seoCategoryName }}</a>
                         @if($product->is_on_sale)
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs font-bold px-2 sm:px-3 py-1 rounded-full animate-pulse">
@@ -91,7 +324,7 @@
                             </div>
                         @endif
                     </div>
-                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight">{{ $product->name }}</h1>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight" itemprop="name">{{ $product->name }}</h1>
                     
                     <!-- Product Code -->
                     @if($product->code)
@@ -126,7 +359,15 @@
                 @endif
 
                 <!-- Price -->
-                <div class="mb-4 sm:mb-6">
+                <div class="mb-4 sm:mb-6" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                    <meta itemprop="priceCurrency" content="LKR">
+                    <meta itemprop="price" content="{{ $product->final_price > 0 ? number_format($product->final_price, 2, '.', '') : '0' }}">
+                    <meta itemprop="availability" content="{{ $availabilitySchema }}">
+                    <meta itemprop="url" content="{{ $productUrl }}">
+                    <meta itemprop="itemCondition" content="https://schema.org/NewCondition">
+                    <div itemprop="seller" itemscope itemtype="https://schema.org/Organization" class="hidden">
+                        <meta itemprop="name" content="MSK Computers">
+                    </div>
                     @if($product->is_on_sale)
                         <div class="bg-gradient-to-r from-primary-500/10 to-red-500/10 border border-primary-500/20 rounded-xl p-3 sm:p-4">
                             <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-2">
@@ -153,88 +394,7 @@
                     @endif
                 </div>
 
-                <!-- Enhanced Payment Options Section -->
-                @if($product->final_price > 0)
-                    @php
-                        $finalPrice = $product->final_price;
-                        $kokoPayTotal = $finalPrice * 1.10; // Add 10% transaction charge
-                        $splitAmount = ceil($kokoPayTotal / 3); // Round up to avoid decimals
-                        $lastSplitAmount = $kokoPayTotal - ($splitAmount * 2); // Adjust last payment for exact total
-                    @endphp
-                    
-                    <!-- KOKO Pay - Buy Now Pay Later (Ultra Compact) -->
-                    <div class="mb-3">
-                        <div class="bg-gradient-to-r from-purple-600/15 to-pink-500/15 border border-purple-500/30 rounded-lg p-2 sm:p-3 shadow-lg hover:shadow-purple-500/10 transition-all duration-300">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
-                                <div class="flex items-center gap-2">
-                                    <img src="{{ asset('images/kokopay-logo.png') }}" alt="KOKO Pay" class="w-6 sm:w-8 h-6 sm:h-8 object-contain">
-                                    <div>
-                                        <h3 class="text-sm sm:text-base font-bold text-white">KOKO Pay</h3>
-                                        <p class="text-purple-300 text-xs font-medium">Buy Now, Pay Later</p>
-                                    </div>
-                                </div>
-                                <div class="bg-purple-500/20 px-2 py-1 rounded-full self-start sm:self-center">
-                                    <span class="text-purple-300 text-xs font-semibold">Transaction fee included</span>
-                                </div>
-                            </div>
-                            
-                            <div class="grid grid-cols-3 gap-1 sm:gap-2 mb-2">
-                                <div class="text-center p-1 sm:p-2 bg-purple-500/10 rounded border border-purple-400/20">
-                                    <div class="text-xs text-purple-300 font-medium">Today</div>
-                                    <div class="text-xs sm:text-sm font-bold text-white">LKR {{ number_format($splitAmount, 0) }}</div>
-                                </div>
-                                <div class="text-center p-1 sm:p-2 bg-purple-500/10 rounded border border-purple-400/20">
-                                    <div class="text-xs text-purple-300 font-medium">30 days</div>
-                                    <div class="text-xs sm:text-sm font-bold text-white">LKR {{ number_format($splitAmount, 0) }}</div>
-                                </div>
-                                <div class="text-center p-1 sm:p-2 bg-purple-500/10 rounded border border-purple-400/20">
-                                    <div class="text-xs text-purple-300 font-medium">60 days</div>
-                                    <div class="text-xs sm:text-sm font-bold text-white">LKR {{ number_format($lastSplitAmount, 0) }}</div>
-                                </div>
-                            </div>
-                            
-                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 pt-2 border-t border-purple-500/20">
-                                <div class="flex items-center gap-1 text-purple-300">
-                                    <svg class="w-3 h-3 text-green-400" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                                    </svg>
-                                    <span class="text-xs font-medium">No credit check</span>
-                                </div>
-                                <div class="text-xs text-gray-400">
-                                    Total: LKR {{ number_format($kokoPayTotal, 0) }}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Credit Card Installments (Ultra Compact) -->
-                    <div class="mb-3">
-                        <div class="bg-gradient-to-r from-blue-600/15 to-indigo-500/15 border border-blue-500/30 rounded-lg p-2 sm:p-3 shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-6 sm:w-8 h-6 sm:h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
-                                        <svg class="w-4 sm:w-5 h-4 sm:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-                                        </svg>
-                                    </div>
-                                    <div class="flex-1">
-                                        <h3 class="text-sm sm:text-base font-bold text-white">Credit Card Installments</h3>
-                                        <p class="text-blue-300 text-xs font-medium">Available via WebXPay Gateway</p>
-                                    </div>
-                                </div>
-                                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 self-start sm:self-center">
-                                    <div class="bg-blue-500/20 px-2 py-1 rounded-full">
-                                        <span class="text-blue-300 text-xs font-semibold">Bank Rates Apply</span>
-                                    </div>
-                                    <div class="flex items-center gap-1">
-                                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" alt="Visa" class="h-3 sm:h-4 opacity-70">
-                                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard" class="h-3 sm:h-4 opacity-70">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @endif
+                @include('partials.product-payment-methods', ['product' => $product])
 
                 <!-- Product Status -->
                 <div class="mb-6">
@@ -312,169 +472,17 @@
                 @if($product->description)
                     <div class="mb-6 p-6 bg-gradient-to-br from-gray-900/50 to-black/50 rounded-xl border border-gray-800/50">
                         <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
-                            <svg class="w-5 h-5 text-primary-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-5 h-5 text-primary-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                             </svg>
                             Description
                         </h3>
-                        <p class="text-gray-300 leading-relaxed">{{ $product->description }}</p>
+                        <p class="text-gray-300 leading-relaxed" itemprop="description">{{ $product->description }}</p>
                     </div>
+                @elseif($product->details)
+                    <meta itemprop="description" content="{{ Str::limit(strip_tags($product->details), 300) }}">
                 @endif
 
-
-                <!-- Product Attributes (Compact) -->
-                @if($product->grouped_attributes && count($product->grouped_attributes) > 0)
-                    <div class="mb-4 p-4 bg-gradient-to-br from-gray-900/50 to-black/50 rounded-lg border border-gray-800/50">
-                        <h3 class="text-lg font-semibold text-white mb-3 flex items-center">
-                            <svg class="w-4 h-4 text-primary-400 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
-                            </svg>
-                            Product Attributes
-                        </h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                            @foreach($product->grouped_attributes as $attributeName => $attributeValues)
-                                <div class="bg-black/20 rounded-md p-3 border border-gray-700/30 hover:border-primary-500/20 transition-colors">
-                                    <span class="text-xs font-semibold text-primary-400 mb-2 block uppercase tracking-wider">{{ $attributeName }}</span>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        @foreach($attributeValues as $value)
-                                            <span class="inline-block bg-gray-800/50 text-gray-300 text-xs font-medium px-2 py-1 rounded border border-gray-700/30 hover:bg-gray-700/50 transition-colors">
-                                                {{ $value }}
-                                            </span>
-                                        @endforeach
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-
-                <!-- Product Details & Specifications -->
-                @if($product->product_details && trim(strip_tags($product->product_details)))
-                    @php
-                        // Clean and format HTML content for display
-                        $htmlContent = $product->product_details;
-                        
-                        // Convert HTML to readable text while preserving structure
-                        $htmlContent = str_replace(['<p>', '<div>'], '', $htmlContent);
-                        $htmlContent = str_replace(['</p>', '</div>'], "\n", $htmlContent);
-                        $htmlContent = str_replace('<br>', "\n", $htmlContent);
-                        $htmlContent = str_replace('<br/>', "\n", $htmlContent);
-                        $htmlContent = str_replace('<br />', "\n", $htmlContent);
-                        
-                        // Handle lists
-                        $htmlContent = str_replace('<ul>', "\n", $htmlContent);
-                        $htmlContent = str_replace('</ul>', "\n", $htmlContent);
-                        $htmlContent = str_replace('<li>', "• ", $htmlContent);
-                        $htmlContent = str_replace('</li>', "\n", $htmlContent);
-                        
-                        // Remove remaining HTML tags
-                        $cleanContent = strip_tags($htmlContent);
-                        
-                        // Clean up whitespace and decode entities
-                        $cleanContent = html_entity_decode($cleanContent);
-                        $cleanContent = preg_replace('/\n\s*\n/', "\n\n", $cleanContent); // Multiple newlines to double
-                        $cleanContent = preg_replace('/\n{3,}/', "\n\n", $cleanContent); // More than 2 newlines to 2
-                        $cleanContent = trim($cleanContent);
-                        
-                        // Split into lines for better formatting
-                        $lines = explode("\n", $cleanContent);
-                        $lines = array_filter(array_map('trim', $lines)); // Remove empty lines and trim
-                    @endphp
-                    
-                    <div class="mb-6 p-6 bg-gradient-to-br from-gray-900/50 to-black/50 rounded-xl border border-gray-800/50">
-                        <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
-                            <svg class="w-5 h-5 text-primary-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
-                            </svg>
-                            Product Details & Specifications
-                        </h3>
-                        
-                        <div class="space-y-4">
-                            @foreach($lines as $line)
-                                @if(!empty($line))
-                                    @if(preg_match('/^\d+\.\s/', $line) || str_starts_with($line, '•'))
-                                        <!-- List items -->
-                                        <div class="flex items-start py-2 px-4 bg-black/20 rounded-lg border border-gray-700/30 hover:border-primary-500/30 transition-colors">
-                                            <div class="text-gray-300 leading-relaxed">{{ $line }}</div>
-                                        </div>
-                                    @elseif(strpos($line, ':') !== false && strlen($line) < 100)
-                                        <!-- Key-value pairs (short lines with colons) -->
-                                        @php
-                                            $parts = explode(':', $line, 2);
-                                            $key = trim($parts[0]);
-                                            $value = isset($parts[1]) ? trim($parts[1]) : '';
-                                        @endphp
-                                        @if(!empty($value))
-                                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-3 px-4 bg-black/20 rounded-lg border border-gray-700/30 hover:border-primary-500/30 transition-colors">
-                                                <span class="text-gray-400 font-medium mb-1 sm:mb-0">{{ $key }}:</span>
-                                                <span class="text-white font-semibold sm:text-right">{{ $value }}</span>
-                                            </div>
-                                        @else
-                                            <!-- Header or section title -->
-                                            <div class="py-2 px-4 bg-primary-500/10 rounded-lg border border-primary-500/30">
-                                                <div class="text-primary-400 font-bold text-center">{{ $key }}</div>
-                                            </div>
-                                        @endif
-                                    @elseif(preg_match('/^[A-Z\s]+$/', $line) && strlen($line) < 50)
-                                        <!-- All caps headers -->
-                                        <div class="py-2 px-4 bg-primary-500/10 rounded-lg border border-primary-500/30">
-                                            <div class="text-primary-400 font-bold text-center">{{ $line }}</div>
-                                        </div>
-                                    @else
-                                        <!-- Regular text -->
-                                        <div class="py-3 px-4 bg-black/10 rounded-lg border border-gray-700/20">
-                                            <div class="text-gray-300 leading-relaxed">{{ $line }}</div>
-                                        </div>
-                                    @endif
-                                @endif
-                            @endforeach
-                        </div>
-                        
-                        <!-- Basic Product Info (Only Warranty and Model) -->
-                        @if($product->warranty || $product->model)
-                            <div class="mt-6 pt-4 border-t border-gray-700/50">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    @if($product->warranty)
-                                        <div class="flex justify-between items-center py-3 px-4 bg-black/20 rounded-lg border border-gray-700/30">
-                                            <span class="text-gray-400 font-medium">Warranty:</span>
-                                            <span class="text-white font-semibold">{{ $product->warranty }}</span>
-                                        </div>
-                                    @endif
-                                    @if($product->model)
-                                        <div class="flex justify-between items-center py-3 px-4 bg-black/20 rounded-lg border border-gray-700/30">
-                                            <span class="text-gray-400 font-medium">Model:</span>
-                                            <span class="text-white font-semibold">{{ $product->model }}</span>
-                                        </div>
-                                    @endif
-                                </div>
-                            </div>
-                        @endif
-                    </div>
-                @else
-                    <!-- Fallback when no product details are available -->
-                    <div class="mb-6 p-6 bg-gradient-to-br from-gray-900/50 to-black/50 rounded-xl border border-gray-800/50">
-                        <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
-                            <svg class="w-5 h-5 text-primary-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                            Product Information
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            @if($product->warranty)
-                                <div class="flex justify-between items-center py-3 px-4 bg-black/20 rounded-lg border border-gray-700/30">
-                                    <span class="text-gray-400 font-medium">Warranty:</span>
-                                    <span class="text-white font-semibold">{{ $product->warranty }}</span>
-                                </div>
-                            @endif
-                            @if($product->model)
-                                <div class="flex justify-between items-center py-3 px-4 bg-black/20 rounded-lg border border-gray-700/30">
-                                    <span class="text-gray-400 font-medium">Model:</span>
-                                    <span class="text-white font-semibold">{{ $product->model }}</span>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                @endif
 
             </div>
         </div>
@@ -495,7 +503,7 @@
                     <div class="bg-black/50 border border-gray-800/50 rounded-xl overflow-hidden hover:border-primary-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/10">
                         <!-- Product Image -->
                         <div class="relative group">
-                            <a href="{{ route('products.show', ['category' => $relatedProduct->category->slug ?: $relatedProduct->category->id, 'product' => $relatedProduct->slug]) }}">
+                            <a href="{{ route('products.show', array_merge(['category' => $relatedProduct->category->slug ?: $relatedProduct->category->id, 'product' => $relatedProduct->slug], $catalogRouteParams)) }}">
                                 <div class="aspect-square bg-white/5 p-4">
                                     <img src="{{ $relatedProduct->main_image ?? 'https://via.placeholder.com/400x400?text=No+Image' }}" 
                                          alt="{{ $relatedProduct->name }}" 
@@ -513,7 +521,7 @@
                         <!-- Product Info -->
                         <div class="p-4">
                             <h3 class="text-sm sm:text-base font-semibold text-white mb-2 line-clamp-2">
-                                <a href="{{ route('products.show', ['category' => $relatedProduct->category->slug ?: $relatedProduct->category->id, 'product' => $relatedProduct->slug]) }}" 
+                                <a href="{{ route('products.show', array_merge(['category' => $relatedProduct->category->slug ?: $relatedProduct->category->id, 'product' => $relatedProduct->slug], $catalogRouteParams)) }}" 
                                    class="hover:text-primary-400 transition-colors">
                                     {{ $relatedProduct->name }}
                                 </a>
@@ -579,6 +587,94 @@
     </section>
 @endif
 @endsection
+
+@push('structured_data')
+@php
+    $productImages = [];
+    foreach (($product->images ?? []) as $img) {
+        if (!$img) {
+            continue;
+        }
+        $productImages[] = Str::startsWith($img, ['http://', 'https://']) ? $img : url($img);
+    }
+    if (empty($productImages) && !empty($ogImage)) {
+        $productImages[] = $ogImage;
+    }
+
+    $offer = [
+        '@type' => 'Offer',
+        'url' => $productUrl,
+        'priceCurrency' => 'LKR',
+        'price' => $product->final_price > 0 ? number_format((float) $product->final_price, 2, '.', '') : '0.00',
+        'availability' => $availabilitySchema,
+        'itemCondition' => 'https://schema.org/NewCondition',
+        'seller' => [
+            '@type' => 'Organization',
+            'name' => 'MSK Computers',
+            'url' => url('/'),
+        ],
+    ];
+    if ($product->is_on_sale && $product->price > $product->promo_price) {
+        $offer['priceValidUntil'] = now()->addMonths(1)->toDateString();
+    }
+
+    $productLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Product',
+        'name' => $product->name,
+        'description' => $seoDescription,
+        'sku' => (string) ($product->code ?: $product->id),
+        'mpn' => (string) ($product->code ?: $product->id),
+        'image' => $productImages,
+        'url' => $productUrl,
+        'category' => $seoCategoryName,
+        'brand' => [
+            '@type' => 'Brand',
+            'name' => 'MSK Computers',
+        ],
+        'offers' => $offer,
+    ];
+    if (!empty($product->model)) {
+        $productLd['model'] = $product->model;
+    }
+    if (!empty($product->warranty)) {
+        $productLd['warranty'] = $product->warranty;
+    }
+
+    $breadcrumbLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            [
+                '@type' => 'ListItem',
+                'position' => 1,
+                'name' => 'Home',
+                'item' => route('home'),
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 2,
+                'name' => 'Products',
+                'item' => route('products.index'),
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 3,
+                'name' => $seoCategoryName,
+                'item' => $categoryUrl,
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 4,
+                'name' => $product->name,
+                'item' => $productUrl,
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($productLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($breadcrumbLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @push('scripts')
 <script>
@@ -788,6 +884,7 @@
                     <div>
                         <p class="text-white font-semibold">0112 95 9005</p>
                         <p class="text-white font-semibold">0777 50 69 39</p>
+                        <p class="text-white font-semibold text-sm"><a href="tel:+94764442221">Laptop Inquiries: 076 444 2221</a></p>
                         <p class="text-gray-400 text-xs">Call us anytime</p>
                     </div>
                 </div>

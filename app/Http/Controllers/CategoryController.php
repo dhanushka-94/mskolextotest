@@ -17,25 +17,34 @@ class CategoryController extends Controller
         // Use cached categories with product counts for better performance
         $categories = \App\Services\PerformanceCacheService::getMainCategories();
 
-        return view('categories.index', compact('categories'));
+        // Load all subcategories for listed main categories in one query
+        $subcategoriesByParent = SmaCategory::query()
+            ->select(['id', 'name', 'slug', 'parent_id'])
+            ->whereIn('parent_id', $categories->pluck('id'))
+            ->withCount([
+                'products as total_products_count' => function ($query) {
+                    $query->where('hide', 0);
+                },
+                'subcategoryProducts as subcategory_products_count' => function ($query) {
+                    $query->where('hide', 0);
+                },
+            ])
+            ->get()
+            ->map(function ($subcategory) {
+                $subcategory->active_products_count = ($subcategory->total_products_count ?? 0) + ($subcategory->subcategory_products_count ?? 0);
+                return $subcategory;
+            })
+            ->groupBy('parent_id');
+
+        return view('categories.index', compact('categories', 'subcategoriesByParent'));
     }
 
     public function show(string $category, Request $request)
     {
-        $mskCategory = SmaCategory::where('slug', $category)->orWhere('id', $category)->first();
-        $lpCategory = LaptopExpertCategory::where('slug', $category)->orWhere('id', $category)->first();
-
-        $isLaptopExpert = false;
-        if ($mskCategory) {
-            $category = $mskCategory;
-            $productModel = SmaProduct::class;
-        } elseif ($lpCategory) {
-            $category = $lpCategory;
-            $productModel = LaptopExpertProduct::class;
-            $isLaptopExpert = true;
-        } else {
-            abort(404);
-        }
+        $resolved = \App\Services\CatalogResolver::resolveCategory($category, $request);
+        $category = $resolved['category'];
+        $productModel = $resolved['productModel'];
+        $isLaptopExpert = $resolved['isLaptopExpert'];
 
         view()->share('catalogSource', $isLaptopExpert ? 'laptopexpert' : 'msk');
         

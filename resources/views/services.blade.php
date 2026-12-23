@@ -45,6 +45,7 @@
                 </div>
                 <h3 class="text-lg font-semibold text-white mb-2">Call Now</h3>
                 <p class="text-[#f59e0b] font-medium">075 550 69 39</p>
+                <p class="text-gray-400 text-sm"><a href="tel:+94764442221">Laptop Inquiries: 076 444 2221</a></p>
             </div>
             
             <div class="bg-[#1a1a1c] border border-gray-800 rounded-xl p-6 text-center">
@@ -325,6 +326,7 @@
                 <div class="space-y-2">
                     <p class="text-[#f59e0b] font-medium">Call: 075 550 69 39</p>
                     <p class="text-[#f59e0b] font-medium">WhatsApp: +94755506939</p>
+                    <p class="text-gray-400 text-sm"><a href="tel:+94764442221">Laptop Inquiries: 076 444 2221</a></p>
                 </div>
             </div>
             

@@ -181,6 +181,7 @@
                             </div>
                             <div>
                                 <p class="text-white font-semibold mb-1">0112 95 9005 / 0777 50 69 39</p>
+                                <p class="text-gray-400 text-sm"><a href="tel:+94764442221" class="hover:text-primary-400">Laptop Inquiries: 076 444 2221</a></p>
                                 <p class="text-gray-400 text-sm">Call us anytime</p>
                             </div>
                         </div>
@@ -367,6 +368,7 @@
                         <div>
                             <p class="text-white font-medium">Phone</p>
                             <p class="text-gray-400 text-sm">0112 95 9005 / 0777 50 69 39</p>
+                            <p class="text-gray-400 text-sm"><a href="tel:+94764442221" class="hover:text-primary-400">Laptop Inquiries: 076 444 2221</a></p>
                         </div>
                     </div>
                     

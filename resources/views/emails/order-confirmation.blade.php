@@ -89,6 +89,7 @@ Track Your Order
 If you have any questions about your order:
 
 - **Phone:** 0112 95 9005
+- **Laptop Inquiries:** 076 444 2221
 - **WhatsApp:** +94 777 506 939 (24/7 Support)
 - **Email:** info@mskcomputers.lk
 

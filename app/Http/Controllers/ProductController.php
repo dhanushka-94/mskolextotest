@@ -20,11 +20,16 @@ class ProductController extends Controller
                 'status:id,status_name'
             ]);
 
-        // Filter by category
+        // Filter by category or subcategory (slug or id)
         if ($request->has('category') && $request->category) {
-            $category = SmaCategory::where('slug', $request->category)->first();
+            $category = SmaCategory::where('slug', $request->category)
+                ->orWhere('id', $request->category)
+                ->first();
             if ($category) {
-                $query->where('category_id', $category->id);
+                $query->where(function ($q) use ($category) {
+                    $q->where('category_id', $category->id)
+                        ->orWhere('subcategory_id', $category->id);
+                });
             }
         }
 
@@ -67,44 +72,34 @@ class ProductController extends Controller
 
         $products = $query->paginate(12);
         $categories = \App\Services\PerformanceCacheService::getNavigationCategories();
+        $mainCategories = SmaCategory::mainCategories()
+            ->select(['id', 'name', 'slug'])
+            ->get();
 
-        return view('products.index', compact('products', 'categories'));
+        $subcategories = SmaCategory::query()
+            ->select(['id', 'name', 'slug', 'parent_id'])
+            ->whereIn('parent_id', $mainCategories->pluck('id'))
+            ->orderBy('name')
+            ->get()
+            ->groupBy('parent_id');
+
+        return view('products.index', compact('products', 'categories', 'mainCategories', 'subcategories'));
     }
 
-    public function show(string $category, string $product)
+    public function show(string $category, string $product, Request $request)
     {
-        $categoryModel = SmaCategory::where('slug', $category)->orWhere('id', $category)->first();
-        $productModelClass = SmaProduct::class;
-        $categoryModelClass = SmaCategory::class;
-
-        if (!$categoryModel) {
-            $categoryModel = LaptopExpertCategory::where('slug', $category)->orWhere('id', $category)->first();
-            $productModelClass = LaptopExpertProduct::class;
-            $categoryModelClass = LaptopExpertCategory::class;
-        }
-
-        if (!$categoryModel) {
-            abort(404);
-        }
-
-        $categoryId = $categoryModel->id;
-
-        // Resolve product within this category only. A global (id OR slug) match can pick the wrong row
-        // when numeric slugs collide with another product's id, or when the same code/slug exists elsewhere.
-        $productModel = $productModelClass::query()
-            ->where(function ($q) use ($product) {
-                $q->where('id', $product)->orWhere('slug', $product);
-            })
-            ->where(function ($q) use ($categoryId) {
-                $q->where('category_id', $categoryId)
-                    ->orWhere('subcategory_id', $categoryId);
-            })
-            ->firstOrFail();
+        $resolved = \App\Services\CatalogResolver::resolveProductInCategory($category, $product, $request);
+        $categoryModel = $resolved['category'];
+        $productModel = $resolved['product'];
+        $productModelClass = $resolved['productModelClass'];
+        $categoryModelClass = $productModelClass === LaptopExpertProduct::class
+            ? LaptopExpertCategory::class
+            : SmaCategory::class;
 
         \Log::info("ProductController@show - Category: {$categoryModel->name} (ID: {$categoryModel->id}), Product: {$productModel->name} (ID: {$productModel->id}, Category: {$productModel->category_id})");
-        
+
         $productModel->load(['category', 'photos', 'attributes.parent', 'status']);
-        if (!$productModel->category) {
+        if (! $productModel->category) {
             $productModel->setRelation('category', $categoryModelClass::find($productModel->category_id));
         }
         $product = $productModel;
@@ -119,7 +114,9 @@ class ProductController extends Controller
             ->take(4)
             ->get();
 
-        return view('products.show', compact('product', 'relatedProducts'));
+        $listingCategory = $categoryModel;
+
+        return view('products.show', compact('product', 'relatedProducts', 'listingCategory'));
     }
 
     public function search(Request $request)

@@ -46,7 +46,7 @@
                 <!-- Logo & Navigation -->
                 <div class="flex items-center space-x-10 lg:space-x-12 xl:space-x-16">
                     <div class="flex items-center space-x-4 py-3">
-                        <img src="{{ asset('msk-computers-logo-color.png') }}" alt="MSK Computers" class="h-10 w-10">
+                        <img src="{{ asset('msk-computers-logo-color.png') }}?v=2" alt="MSK Computers" class="h-12 w-auto">
                         <div>
                             <span class="text-xl font-bold text-[#f59e0b]">MSK COMPUTERS</span>
                             <div class="text-sm text-gray-400">Admin Panel</div>

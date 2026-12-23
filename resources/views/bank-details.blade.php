@@ -307,6 +307,7 @@
                 </div>
                 <h3 class="text-lg font-semibold text-white mb-2">Call Us</h3>
                 <p class="text-[#f59e0b] font-bold">0112 95 9005</p>
+                <p class="text-gray-400 text-sm mt-1"><a href="tel:+94764442221">Laptop Inquiries: 076 444 2221</a></p>
             </div>
 
             <!-- WhatsApp -->

@@ -158,6 +158,7 @@ return [
         /** Label for the dedicated main navigation dropdown */
         'menu_label' => 'Laptops',
 
+        /** Production DB category IDs (used when present). */
         'main_category_order' => [
             90, // BRAND NEW LAPTOPS
             89, // USED LAPTOPS
@@ -168,6 +169,15 @@ return [
             62, // LAPTOP RAM
             71, // VIRUS GUARD
             73, // POUCH
+        ],
+
+        /** Fallback when IDs above are not in laptopexpert_products_db (e.g. local / staging). */
+        'main_category_slugs' => [
+            'brand-new-laptop',
+            'used-laptop',
+            'laptop',
+            'laptop-accessories',
+            'accessories',
         ],
         'subcategory_order' => [
             91 => [96, 94, 95, 92, 98, 93, 97],

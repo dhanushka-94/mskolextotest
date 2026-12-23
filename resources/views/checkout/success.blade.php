@@ -448,6 +448,7 @@
                 <a href="tel:0112959005" class="text-[#f59e0b] hover:text-[#d97706] transition-colors">
                     📞 0112 95 9005
                 </a>
+                <a href="tel:+94764442221" class="text-[#f59e0b] hover:text-[#d97706] transition-colors">Laptop Inquiries: 076 444 2221</a>
                 <a href="https://wa.me/94777506939" class="text-[#f59e0b] hover:text-[#d97706] transition-colors">
                     📱 WhatsApp: +94 777 506 939
                 </a>

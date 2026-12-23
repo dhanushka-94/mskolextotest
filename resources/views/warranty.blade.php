@@ -244,6 +244,7 @@
                 <a href="tel:0112959005" class="bg-[#1c1c1e] border border-gray-700 hover:border-[#f59e0b] text-white px-8 py-3 rounded-lg font-semibold transition-colors">
                     Call: 0112 95 9005
                 </a>
+                <a href="tel:+94764442221" class="bg-[#1c1c1e] border border-gray-700 hover:border-[#f59e0b] text-white px-8 py-3 rounded-lg font-semibold transition-colors">Laptop Inquiries: 076 444 2221</a>
             </div>
         </div>
     </div>

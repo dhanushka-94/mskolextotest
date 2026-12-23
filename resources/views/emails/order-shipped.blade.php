@@ -75,6 +75,7 @@ Track Your Package
 - **Delivery Issues:** Contact the courier directly
 - **Order Questions:** +94 777 506 939
 - **Emergency Support:** 0112 95 9005
+- **Laptop Inquiries:** 076 444 2221
 
 @component('mail::button', ['url' => route('orders.show', $order->order_number)])
 View Order Status

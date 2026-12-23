@@ -103,6 +103,7 @@ This email serves as your official payment receipt. Please keep it for:
 Questions about your payment or order?
 
 - **Phone:** 0112 95 9005
+- **Laptop Inquiries:** 076 444 2221
 - **WhatsApp:** +94 777 506 939
 - **Email:** orders@mskcomputers.lk
 

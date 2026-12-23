@@ -3,7 +3,6 @@
 namespace App\View\Composers;
 
 use App\Models\SmaCategory;
-use App\Models\LaptopExpertCategory;
 use Illuminate\View\View;
 
 class MenuComposer
@@ -32,36 +31,7 @@ class MenuComposer
                 return $category;
             });
 
-        $lpConfig = config('category-ordering.laptopexpert', []);
-        $lpMainOrder = $lpConfig['main_category_order'] ?? [];
-        $lpSubOrder = $lpConfig['subcategory_order'] ?? [];
-
-        $laptopExpertMenuCategories = collect();
-        if (!empty($lpMainOrder)) {
-            $laptopExpertMenuCategories = LaptopExpertCategory::query()
-                ->whereIn('id', $lpMainOrder)
-                ->with('subcategories')
-                ->get()
-                ->sortBy(function ($category) use ($lpMainOrder) {
-                    $index = array_search((int) $category->id, $lpMainOrder, true);
-                    return $index === false ? 9999 : $index;
-                })
-                ->values()
-                ->map(function ($category) use ($lpSubOrder) {
-                    $orderedIds = $lpSubOrder[(int) $category->id] ?? [];
-                    if (!empty($orderedIds)) {
-                        $category->setRelation(
-                            'subcategories',
-                            $category->subcategories->sortBy(function ($sub) use ($orderedIds) {
-                                $index = array_search((int) $sub->id, $orderedIds, true);
-                                return $index === false ? 9999 : $index;
-                            })->values()
-                        );
-                    }
-                    $category->source = 'laptopexpert';
-                    return $category;
-                });
-        }
+        $laptopExpertMenuCategories = \App\Services\LaptopExpertMenuService::menuCategories();
 
         $view->with('menuCategories', $mskCategories->values());
         $view->with('laptopExpertMenuCategories', $laptopExpertMenuCategories);

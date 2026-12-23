@@ -16,9 +16,9 @@
         <div class="bg-[#1a1a1c]/80 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-6 md:p-8 shadow-2xl">
             <!-- Logo and Header -->
             <div class="text-center">
-                <div class="h-24 w-24 md:h-32 md:w-32 mx-auto mb-4 md:mb-6 relative">
+                <div class="h-24 w-48 md:h-32 md:w-64 mx-auto mb-4 md:mb-6 relative">
                     <div class="absolute inset-0 bg-[#f59e0b]/20 rounded-full blur-xl"></div>
-                    <img src="{{ asset('msk-computers-logo-color.png') }}" alt="MSK Computers Logo" class="w-full h-full object-contain relative z-10">
+                    <img src="{{ asset('msk-computers-logo-color.png') }}?v=2" alt="MSK Computers Logo" class="w-full h-full object-contain relative z-10">
                 </div>
                 <h2 class="text-2xl md:text-3xl font-bold text-white mb-2">Create Account</h2>
                 <p class="text-sm md:text-base text-gray-400 mb-4 md:mb-6">Join MSK Computers for exclusive deals and faster checkout</p>

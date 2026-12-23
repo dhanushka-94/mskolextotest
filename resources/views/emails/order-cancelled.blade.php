@@ -70,6 +70,7 @@ Continue Shopping
 Our team can help you find similar or better alternatives:
 
 - **Phone:** 0112 95 9005
+- **Laptop Inquiries:** 076 444 2221
 - **WhatsApp:** +94 777 506 939 (Chat with our experts)
 - **Email:** info@mskcomputers.lk
 
@@ -103,6 +104,7 @@ Don't miss out on our latest deals and new arrivals:
 If you have any questions about this cancellation or need assistance:
 
 - **General Inquiries:** 0112 95 9005
+- **Laptop Inquiries:** 076 444 2221
 - **Refund Status:** +94 777 506 939
 - **Email Support:** info@mskcomputers.lk
 

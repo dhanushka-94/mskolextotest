@@ -9,7 +9,7 @@
             <div class="bg-gradient-to-r from-[#f59e0b] to-[#d97706] p-8">
                 <div class="flex justify-between items-start">
                     <div>
-                        <img src="{{ asset('msk-computers-logo-color.png') }}" alt="MSK Computers" class="h-12 mb-4">
+                        <img src="{{ asset('msk-computers-logo-color.png') }}?v=2" alt="MSK Computers" class="h-16 w-auto mb-4">
                         <h1 class="text-3xl font-bold text-white">INVOICE</h1>
                         <p class="text-orange-100">Invoice #{{ $order->order_number }}</p>
                     </div>
@@ -213,6 +213,7 @@
                                     <div>
                                         <p class="text-gray-800">0112 95 9005</p>
                                         <p class="text-gray-800">0777 50 69 39 / 071 53 21 750</p>
+                                        <p class="text-gray-800">Laptop Inquiries: 076 444 2221</p>
                                     </div>
                                 </div>
                                 

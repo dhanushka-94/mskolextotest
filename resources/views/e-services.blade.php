@@ -37,6 +37,7 @@
                     </svg>
                     Call Now: 0112 95 9005
                 </a>
+                <a href="tel:+94764442221" class="inline-flex items-center justify-center px-8 py-4 text-white font-bold rounded-lg border border-white/20 hover:text-[#f59e0b] transition-colors">Laptop Inquiries: 076 444 2221</a>
             </div>
         </div>
     </div>
@@ -492,6 +493,7 @@
                 </svg>
                 Get Support: 0112 95 9005
             </a>
+            <a href="tel:+94764442221" class="inline-flex items-center justify-center px-8 py-4 text-white font-bold rounded-lg border border-white/20 hover:text-[#f59e0b] transition-colors">Laptop Inquiries: 076 444 2221</a>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">

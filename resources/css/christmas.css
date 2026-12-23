@@ -284,3 +284,86 @@
     }
 }
 
+
+/* Header string lights */
+.xmas-lights {
+    position: absolute; left: 0; right: 0; top: 100%; height: 18px;
+    display: flex; justify-content: space-between; overflow: hidden;
+    pointer-events: none; border-top: 2px solid #14532d;
+}
+.xmas-lights i {
+    flex: 0 0 8px; height: 13px; margin: 0 7px; border-radius: 50%;
+    background: #ef4444; box-shadow: 0 0 8px 2px currentColor; color: #ef4444;
+    animation: xmas-twinkle 1.6s ease-in-out infinite;
+}
+.xmas-lights i:nth-child(4n+2) { background: #22c55e; color: #22c55e; animation-delay: .4s; }
+.xmas-lights i:nth-child(4n+3) { background: #facc15; color: #facc15; animation-delay: .8s; }
+.xmas-lights i:nth-child(4n)   { background: #3b82f6; color: #3b82f6; animation-delay: 1.2s; }
+@keyframes xmas-twinkle { 50% { opacity: .3; box-shadow: none; } }
+
+/* Greeting strip */
+.xmas-greeting {
+    text-align: center; padding: 6px 12px; font-size: .8rem; font-weight: 700; color: #fff;
+    background: linear-gradient(90deg, #14532d, #b91c1c, #14532d);
+}
+
+/* Hanging baubles (wide screens only, so they never cover content) */
+.xmas-bauble {
+    position: fixed; top: 0; z-index: 9998; pointer-events: none;
+    width: 2px; background: #d4af37; transform-origin: top center;
+    animation: xmas-swing 4s ease-in-out infinite; display: none;
+}
+.xmas-bauble::after {
+    content: ''; position: absolute; bottom: -34px; left: -17px; width: 36px; height: 36px;
+    border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 45%, #7f1d1d);
+}
+.xmas-bauble.b1 { left: 24px; height: 230px; }
+.xmas-bauble.b2 { left: 74px; height: 300px; animation-delay: -2s; }
+.xmas-bauble.b3 { right: 24px; height: 270px; animation-delay: -1s; }
+.xmas-bauble.b4 { right: 74px; height: 200px; animation-delay: -3s; }
+.xmas-bauble.b2::after, .xmas-bauble.b4::after { background: radial-gradient(circle at 35% 30%, #86efac, #16a34a 45%, #14532d); }
+@media (min-width: 1500px) { .xmas-bauble { display: block; } }
+@keyframes xmas-swing { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+
+/* Santa sleigh flying across */
+.xmas-sleigh {
+    position: fixed; top: 0; left: 0; z-index: 2147483000; pointer-events: none;
+    width: clamp(220px, 30vw, 430px); transform: translate(-130%, 15vh);
+    animation: xmas-fly 32s linear 2s infinite;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .45));
+}
+.xmas-sleigh svg { display: block; width: 100%; height: auto; animation: xmas-bob 2s ease-in-out infinite; }
+.xmas-trail { position: absolute; right: 100%; top: 45%; white-space: nowrap; color: #fde68a; }
+@keyframes xmas-bob { 50% { transform: translateY(-10px) rotate(-2deg); } }
+/* left to right near the top, then back again lower down */
+@keyframes xmas-fly {
+    0%     { transform: translate(-130%, 15vh) scaleX(1); }
+    22%    { transform: translate(40vw, 6vh) scaleX(1); }
+    42%    { transform: translate(130vw, 22vh) scaleX(1); }
+    50%    { transform: translate(130vw, 62vh) scaleX(-1); }
+    72%    { transform: translate(40vw, 48vh) scaleX(-1); }
+    92%    { transform: translate(-130%, 66vh) scaleX(-1); }
+    92.01%, 100% { transform: translate(-130%, 15vh) scaleX(1); }
+}
+
+/* Footer scene */
+.xmas-footer { text-align: center; padding: 18px 12px 0; }
+.xmas-footer div { font-size: 1.75rem; }
+.xmas-footer p { color: #fca5a5; font-weight: 700; margin-top: 4px; }
+
+/* Extra snow */
+.christmas-decorations .christmas-snowflake:nth-child(n+10) { font-size: 1rem; opacity: .7; }
+.christmas-snowflake:nth-child(10) { left: 5%;  animation-duration: 16s; animation-delay: 3s; }
+.christmas-snowflake:nth-child(11) { left: 15%; animation-duration: 9s;  animation-delay: 4s; }
+.christmas-snowflake:nth-child(12) { left: 35%; animation-duration: 17s; animation-delay: 5s; }
+.christmas-snowflake:nth-child(13) { left: 45%; animation-duration: 10s; animation-delay: 6s; }
+.christmas-snowflake:nth-child(14) { left: 55%; animation-duration: 18s; animation-delay: 3.5s; }
+.christmas-snowflake:nth-child(15) { left: 65%; animation-duration: 9s;  animation-delay: 7s; }
+.christmas-snowflake:nth-child(16) { left: 75%; animation-duration: 16s; animation-delay: 4.5s; }
+.christmas-snowflake:nth-child(17) { left: 85%; animation-duration: 10s; animation-delay: 5.5s; }
+.christmas-snowflake:nth-child(18) { left: 95%; animation-duration: 15s; animation-delay: 2s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-decorations, .xmas-sleigh { display: none; }
+    .xmas-lights i, .xmas-bauble { animation: none; }
+}

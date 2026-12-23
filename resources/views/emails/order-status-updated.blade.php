@@ -47,6 +47,7 @@ Best regards,
 @component('mail::subcopy')
 If you have any questions about your order, please contact us:
 - Phone: 0112 95 9005
+- **Laptop Inquiries:** 076 444 2221
 - WhatsApp: +94 777 506 939
 - Email: info@mskcomputers.lk
 @endcomponent
