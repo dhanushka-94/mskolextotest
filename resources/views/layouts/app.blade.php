@@ -10,29 +10,42 @@
     <meta name="description" content="@yield('description', 'MSK Computers - Your trusted partner for computer hardware, gaming PCs, laptops, and technology solutions in Sri Lanka. Quality products at competitive prices.')">
     <meta name="keywords" content="@yield('keywords', 'computers, gaming PC, laptops, hardware, MSK Computers, Sri Lanka, technology, graphics cards, processors, motherboards')">
     <meta name="author" content="MSK Computers">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="@yield('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')">
+    <meta name="googlebot" content="@yield('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')">
+    <meta name="geo.region" content="LK">
+    <meta name="geo.placename" content="Ragama, Sri Lanka">
+    <meta name="language" content="en">
     
-    <!-- Open Graph Meta Tags -->
+    <!-- Open Graph Meta Tags (default share preview logo) -->
+    @php
+        $defaultShareImage = asset('images/msk-share.png');
+    @endphp
     <meta property="og:title" content="@yield('og_title', 'MSK COMPUTERS')">
     <meta property="og:description" content="@yield('og_description', 'MSK Computers - Your trusted partner for computer hardware and technology solutions.')">
-    <meta property="og:image" content="{{ asset('images/msk-share.png') }}">
+    <meta property="og:image" content="{{ $defaultShareImage }}">
+    <meta property="og:image:secure_url" content="{{ $defaultShareImage }}">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="300">
     <meta property="og:image:height" content="300">
     <meta property="og:image:alt" content="MSK Computers - Your Best IT Partner">
-    <meta property="og:url" content="@yield('canonical_url', url()->current())">
+    <meta property="og:url" content="@yield('canonical', url()->current())">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:site_name" content="MSK Computers">
     <meta property="og:locale" content="en_LK">
+    @hasSection('product_price')
+    <meta property="product:price:amount" content="@yield('product_price')">
+    <meta property="product:price:currency" content="@yield('product_currency', 'LKR')">
+    <meta property="product:availability" content="@yield('product_availability', 'in stock')">
+    @endif
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="@yield('og_title', 'MSK COMPUTERS')">
     <meta name="twitter:description" content="@yield('og_description', 'MSK Computers - Your trusted partner for computer hardware and technology solutions.')">
-    <meta name="twitter:image" content="{{ asset('images/msk-share.png') }}">
+    <meta name="twitter:image" content="{{ $defaultShareImage }}">
     
     <!-- Canonical URL -->
-    <link rel="canonical" href="@yield('canonical_url', url()->current())">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
 
     @stack('head_meta')
     @stack('structured_data')
@@ -166,9 +179,10 @@
     </style>
 </head>
 <body class="bg-dark-900 text-gray-100 font-sans antialiased {{ isset($isChristmasActive) && $isChristmasActive ? 'christmas-active' : '' }}">
-    <!-- 🎄 Christmas Decorations -->
+    <!-- Christmas Decorations (CSS-only visuals; no SEO copy) -->
     @if(isset($isChristmasActive) && $isChristmasActive)
-        <div class="christmas-decorations">
+        <div class="christmas-garland" aria-hidden="true"></div>
+        <div class="christmas-decorations" aria-hidden="true">
             <span class="christmas-snowflake">❄</span>
             <span class="christmas-snowflake">❄</span>
             <span class="christmas-snowflake">❄</span>
@@ -178,14 +192,17 @@
             <span class="christmas-snowflake">❄</span>
             <span class="christmas-snowflake">❄</span>
             <span class="christmas-snowflake">❄</span>
-            @for($i = 0; $i < 9; $i++)<span class="christmas-snowflake">❄</span>@endfor
+            <span class="christmas-snowflake christmas-snowflake--gold">✦</span>
+            <span class="christmas-snowflake christmas-snowflake--gold">✦</span>
+            <span class="christmas-snowflake christmas-snowflake--gold">✦</span>
+            @for($i = 0; $i < 6; $i++)<span class="christmas-snowflake">❄</span>@endfor
         </div>
     @endif
     @if(isset($isChristmasActive) && $isChristmasActive)
         @include('partials.christmas-decorations')
     @endif
     <!-- Top Contact Bar -->
-    <div class="bg-black border-b border-gray-800">
+    <div class="bg-black border-b border-gray-800 christmas-topbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row justify-between items-center py-2 text-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:space-x-4 text-gray-300 text-center sm:text-left">
@@ -193,7 +210,7 @@
                         <svg class="w-4 h-4 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                         </svg>
-                        <span class="text-xs sm:text-sm">0112 95 9005 / 0777 50 69 39 / 071 53 21 750</span>
+                        <span class="text-xs sm:text-sm">0112 95 9005 / 071 53 21 750 / 0777 50 69 39</span>
                         <a href="tel:+94764442221" class="text-xs sm:text-sm font-semibold text-primary-400 whitespace-nowrap">Laptop Inquiries: 076 444 2221</a>
                     </div>
                     <span class="hidden sm:inline">|</span>
@@ -426,10 +443,7 @@
             <!-- Bottom Row: Navigation Menu -->
             <div class="hidden md:flex items-center justify-center space-x-4 lg:space-x-8 h-12">
                 @php
-                    $leNavActive = isset($catalogSource) && $catalogSource === 'laptopexpert'
-                        && (request()->routeIs('categories.show') || request()->routeIs('products.show'));
-                    $mskCatalogNavActive = request()->routeIs('categories.*')
-                        && (!isset($catalogSource) || $catalogSource === 'msk');
+                    $mskCatalogNavActive = request()->routeIs('categories.*');
                 @endphp
                 <a href="{{ route('home') }}" class="text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium whitespace-nowrap {{ request()->routeIs('home') ? 'text-primary-400' : '' }}">Home</a>
                 
@@ -533,65 +547,14 @@
                         </div>
                     </div>
                 </div>
-
-                @if(isset($laptopExpertMenuCategories) && $laptopExpertMenuCategories->isNotEmpty())
-                <!-- Laptops catalog (additional source) -->
-                <div class="relative group">
-                    <button type="button" class="text-gray-300 hover:text-blue-400 transition-colors text-sm font-medium flex items-center whitespace-nowrap {{ $leNavActive ? 'text-blue-400' : '' }}" id="laptops-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
-                        {{ $laptopExpertMenuLabel ?? 'Laptops' }}
-                        <svg class="w-4 h-4 ml-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </button>
-                    <div class="absolute top-full left-0 w-80 md:w-96 bg-black border border-blue-800/50 rounded-lg shadow-xl opacity-0 invisible md:group-hover:opacity-100 md:group-hover:visible transition-all duration-200 z-[9999] dropdown-menu max-h-[70vh] overflow-hidden" id="laptops-dropdown-menu">
-                        <div class="py-3">
-                            <div class="px-4 pb-3 border-b border-blue-900/40">
-                                <h3 class="text-blue-400 font-semibold text-sm">{{ $laptopExpertMenuLabel ?? 'Laptops' }}</h3>
-                            </div>
-                            <div class="py-2 max-h-[60vh] overflow-y-auto scrollbar-thin scrollbar-thumb-blue-900 scrollbar-track-gray-900">
-                                @foreach($laptopExpertMenuCategories as $category)
-                                    <div class="mb-1">
-                                        @if($category->subcategories->count() > 0)
-                                            <div class="flex items-center px-4 py-2 cursor-default bg-blue-500/10 border border-blue-500/25 rounded-lg text-blue-100">
-                                                <svg class="w-4 h-4 mr-3 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
-                                                    <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/>
-                                                </svg>
-                                                <span class="font-medium text-sm">{{ $category->name }}</span>
-                                                <svg class="w-3 h-3 ml-auto text-blue-300/70" fill="currentColor" viewBox="0 0 24 24">
-                                                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
-                                                </svg>
-                                            </div>
-                                        @else
-                                            <a href="{{ route('categories.show', ['category' => $category->slug ?: $category->id, 'catalog' => 'laptopexpert']) }}"
-                                               class="flex items-center px-4 py-2 transition-colors group bg-blue-500/10 border border-blue-500/25 rounded-lg text-blue-100 hover:bg-blue-500/20">
-                                                <svg class="w-4 h-4 mr-3 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
-                                                    <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/>
-                                                </svg>
-                                                <span class="font-medium text-sm">{{ $category->name }}</span>
-                                            </a>
-                                        @endif
-                                        @if($category->subcategories->count() > 0)
-                                            <div class="ml-6 mt-1 space-y-1">
-                                                @foreach($category->subcategories as $subcategory)
-                                                    <a href="{{ route('categories.show', ['category' => $subcategory->slug ?: $subcategory->id, 'catalog' => 'laptopexpert']) }}"
-                                                       class="flex items-center px-4 py-1.5 text-sm text-blue-200/90 hover:bg-blue-950/50 hover:text-blue-100 transition-colors group">
-                                                        <svg class="w-3 h-3 mr-3 text-blue-400/80" fill="currentColor" viewBox="0 0 24 24">
-                                                            <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
-                                                        </svg>
-                                                        <span>{{ $subcategory->name }}</span>
-                                                    </a>
-                                                @endforeach
-                                            </div>
-                                        @endif
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                @endif
                 
                 <a href="{{ route('promotions.index') }}" class="text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium whitespace-nowrap {{ request()->routeIs('promotions.*') ? 'text-primary-400' : '' }}">Promotions</a>
+                <a href="{{ route('asus.index') }}"
+                   class="asus-nav-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-sm font-bold whitespace-nowrap transition-all {{ request()->routeIs('asus.*') ? 'border-[#e31c25] bg-[#e31c25]/20 text-white shadow-[0_0_18px_rgba(227,28,37,0.35)]' : 'border-[#e31c25]/50 bg-[#e31c25]/10 text-[#ff4d57] hover:bg-[#e31c25]/20 hover:text-white' }}"
+                   title="ASUS ROG & Professional products in Sri Lanka">
+                    <img src="{{ asset('images/brands/asus-rog-logo.png') }}" alt="" class="h-5 w-auto object-contain" width="28" height="20" loading="lazy" decoding="async" aria-hidden="true">
+                    <span>ASUS</span>
+                </a>
                 <a href="{{ route('orders.track') }}" class="text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium whitespace-nowrap {{ request()->routeIs('orders.track') ? 'text-primary-400' : '' }}">Track Order</a>
                 <a href="{{ route('services.index') }}" class="text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium whitespace-nowrap {{ request()->routeIs('services.*') ? 'text-primary-400' : '' }}">Service Center</a>
                 <a href="{{ route('bank-details.index') }}" class="text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium whitespace-nowrap {{ request()->routeIs('bank-details.*') ? 'text-primary-400' : '' }}">Bank Details</a>
@@ -649,6 +612,11 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
                         </svg>
                         Promotions
+                    </a>
+
+                    <a href="{{ route('asus.index') }}" class="flex items-center py-3 rounded-lg px-3 border transition-colors {{ request()->routeIs('asus.*') ? 'text-white bg-[#e31c25]/20 border-[#e31c25]/50' : 'text-[#ff4d57] bg-[#e31c25]/10 border-[#e31c25]/30 hover:bg-[#e31c25]/20' }}">
+                        <img src="{{ asset('images/brands/asus-rog-logo.png') }}" alt="" class="h-7 w-auto object-contain mr-3" width="36" height="28" loading="lazy" decoding="async" aria-hidden="true">
+                        <span class="font-bold">ASUS / ROG</span>
                     </a>
                     
                     <a href="{{ route('orders.track') }}" class="flex items-center py-3 text-gray-300 hover:text-primary-400 transition-colors {{ request()->routeIs('orders.track') ? 'text-primary-400 bg-primary-500/10' : '' }} rounded-lg px-3">
@@ -730,7 +698,7 @@
                             <!-- Subcategories (Collapsible) -->
                             @if($category->subcategories->count() > 0)
                                 <div class="mobile-subcategories ml-6 mt-1 space-y-1 hidden" id="mobile-subcategories-{{ $category->id }}">
-                                    @foreach($category->subcategories->take(10) as $subcategory)
+                                    @foreach($category->subcategories as $subcategory)
                                <a href="{{ route('categories.show', $subcategory->slug ?: $subcategory->id) }}" 
                                   class="flex items-center px-3 py-1.5 transition-colors text-sm rounded group {{ $isUgreenCategory ? 'text-emerald-200/80 hover:text-[#5ee9a8] hover:bg-emerald-950/40' : 'text-gray-400 hover:text-primary-400 hover:bg-gray-800/50' }}">
                                    <svg class="w-3 h-3 mr-2 {{ $isUgreenCategory ? 'text-emerald-500/80' : 'text-gray-600' }}" fill="currentColor" viewBox="0 0 24 24">
@@ -739,12 +707,6 @@
                                    <span>{{ $subcategory->name }}</span>
                                         </a>
                                     @endforeach
-                                    @if($category->subcategories->count() > 10)
-                                        <a href="{{ route('categories.show', $category->slug ?: $category->id) }}" 
-                                           class="block px-3 py-1 text-xs text-primary-400 hover:text-primary-300 transition-colors">
-                                            +{{ $category->subcategories->count() - 10 }} more subcategories
-                                        </a>
-                                    @endif
                                 </div>
                             @endif
                         </div>
@@ -915,6 +877,7 @@
                         <li><a href="{{ route('home') }}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Home</a></li>
                         <li><a href="{{ route('categories.index') }}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">All Categories</a></li>
                         <li><a href="{{ route('promotions.index') }}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Promotions</a></li>
+                        <li><a href="{{ route('asus.index') }}" class="text-[#ff4d57] hover:text-white transition-colors text-sm font-semibold">ASUS / ROG Sri Lanka</a></li>
                         <li><a href="{{ route('orders.track') }}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Track Order</a></li>
                         <li><a href="{{ route('about-us.index') }}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">About Us</a></li>
                         <li><a href="{{ route('contact-us.index') }}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Contact Us</a></li>
@@ -955,8 +918,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                             </svg>
                             <div class="text-gray-400 text-sm">
-                                <div>0112 95 9005</div>
-                                <div>0777 50 69 39 / 071 53 21 750</div>
+                                <div>0112 95 9005 / 071 53 21 750 / 0777 50 69 39</div>
                                 <div><a href="tel:+94764442221" class="hover:text-primary-400">Laptop Inquiries: 076 444 2221</a></div>
                             </div>
                         </div>
@@ -973,9 +935,9 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                             <div class="text-gray-400 text-sm">
-                                <div><strong>Mon-Fri:</strong> 9AM-7PM</div>
-                                <div><strong>Sat-Sun:</strong> 9AM-6PM</div>
-                                <div><strong>Closed Poya Days</strong></div>
+                                <div><strong>Mon-Fri:</strong> 9:00 AM - 6:30 PM</div>
+                                <div><strong>Sat-Sun:</strong> 9:00 AM - 5:30 PM</div>
+                                <div><strong>Closed on Poya Days</strong></div>
                             </div>
                         </div>
 

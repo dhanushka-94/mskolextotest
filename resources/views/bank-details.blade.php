@@ -215,27 +215,27 @@
                 </div>
             </div>
 
-            <!-- Seylan Bank -->
+            <!-- Peoples Bank -->
             <div class="bg-[#1a1a1c] border border-gray-800 rounded-xl p-8 hover:border-[#f59e0b]/30 transition-all duration-300">
                 <div class="text-center mb-6">
                     <div class="w-20 h-20 bg-white/5 rounded-lg flex items-center justify-center mx-auto mb-4 p-2">
-                        <img src="{{ asset('images/seylan_bank.png') }}" 
-                             alt="Seylan Bank Logo" 
+                        <img src="{{ asset('images/people_bank.png') }}" 
+                             alt="Peoples Bank Logo" 
                              class="w-full h-full object-contain">
                     </div>
-                    <h3 class="text-xl font-semibold text-white mb-2">Seylan Bank</h3>
-                    <p class="text-gray-400 text-sm">Kadawatha branch</p>
+                    <h3 class="text-xl font-semibold text-white mb-2">Peoples Bank</h3>
+                    <p class="text-gray-400 text-sm">Kadawatha</p>
                 </div>
                 
                 <div class="space-y-4">
                     <div class="bg-gray-800/50 rounded-lg p-4">
                         <p class="text-gray-400 text-xs mb-1">Account Name</p>
-                        <p class="text-white font-medium">S.D.Manuka Shaminda</p>
+                        <p class="text-white font-medium">MSK Computers</p>
                     </div>
                     
                     <div class="bg-gray-800/50 rounded-lg p-4">
                         <p class="text-gray-400 text-xs mb-1">Account Number</p>
-                        <p class="text-[#f59e0b] font-bold text-lg">028013208783120</p>
+                        <p class="text-[#f59e0b] font-bold text-lg">273100110058391</p>
                     </div>
                 </div>
             </div>

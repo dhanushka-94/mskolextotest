@@ -2,7 +2,7 @@
 
 @section('title', 'MSK COMPUTERS - Brand New Laptops & PC Builds | Sri Lanka')
 @section('description', 'Buy brand new laptops and custom PC builds in Sri Lanka at MSK Computers. Warranty-backed gaming & office PCs, island-wide delivery, plus Baseus and Ugreen accessories.')
-@section('keywords', 'brand new laptops Sri Lanka, brand new PC build, gaming PC Sri Lanka, custom PC build, MSK Computers, laptop shop Sri Lanka, Baseus Sri Lanka, Ugreen Sri Lanka, computer store Ragama')
+@section('keywords', 'brand new laptops Sri Lanka, brand new PC build, gaming PC Sri Lanka, custom PC build, MSK Computers, ASUS Sri Lanka, ASUS ROG Sri Lanka, laptop shop Sri Lanka, Baseus Sri Lanka, Ugreen Sri Lanka, computer store Ragama')
 @section('og_title', 'MSK COMPUTERS - Brand New Laptops & PC Builds | Sri Lanka')
 @section('og_description', 'Shop brand new laptops and ready PC builds at MSK Computers Sri Lanka — warranty, expert support, island-wide delivery. Also Baseus & Ugreen accessories.')
 @section('og_type', 'website')
@@ -82,7 +82,7 @@
 </section>
 
 @php
-    $laptopsPromoUrl = route('categories.show', ['category' => 'brand-new-laptops', 'catalog' => 'laptopexpert']);
+    $laptopsPromoUrl = route('categories.show', 'brand-new-laptop');
     $pcBuildPromoUrl = route('categories.show', 'brand-new-pc-build');
 @endphp
 
@@ -259,7 +259,7 @@
             </a>
 
             <!-- Laptops -->
-            <a href="https://mskcomputers.lk/categories/brand-new-laptops" class="card card-hover p-3 md:p-6 text-center group block hover:scale-105 transition-transform duration-300">
+            <a href="/categories/brand-new-laptop" class="card card-hover p-3 md:p-6 text-center group block hover:scale-105 transition-transform duration-300">
                 <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-[#3b82f6] to-[#1d4ed8] rounded-full flex items-center justify-center mx-auto mb-2 md:mb-4 group-hover:scale-110 transition-transform">
                     <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M4,6H20V16H4M20,18A2,2 0 0,0 22,16V6C22,4.89 21.1,4 20,4H4C2.89,4 2,4.89 2,6V16A2,2 0 0,0 4,18H1V20H23V18H20Z"/>
@@ -541,20 +541,24 @@
                 <!-- Continuous Scrolling Track -->
                 <div class="carousel-track-continuous flex animate-scroll-right" id="carouselTrackContinuous">
                     <!-- First Set of Photos -->
-                    @foreach($happyCustomerImages as $index => $image)
+                    @foreach($happyCustomerImages as $image)
                     <div class="customer-photo-card flex-shrink-0 w-48 h-48 rounded-2xl overflow-hidden border-2 border-gray-800 hover:border-[#f59e0b] transition-all duration-300 group mx-3">
-                        <img src="{{ asset($image) }}" 
-                             alt="Happy MSK Customer" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <img src="{{ $image->image_url }}"
+                             alt="{{ $image->alt_text ?: 'Happy MSK Customer' }}"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                             loading="lazy"
+                             decoding="async">
                     </div>
                     @endforeach
 
                     <!-- Duplicate Set for Seamless Loop -->
-                    @foreach($happyCustomerImages as $index => $image)
+                    @foreach($happyCustomerImages as $image)
                     <div class="customer-photo-card flex-shrink-0 w-48 h-48 rounded-2xl overflow-hidden border-2 border-gray-800 hover:border-[#f59e0b] transition-all duration-300 group mx-3">
-                        <img src="{{ asset($image) }}" 
-                             alt="Happy MSK Customer" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <img src="{{ $image->image_url }}"
+                             alt="{{ $image->alt_text ?: 'Happy MSK Customer' }}"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                             loading="lazy"
+                             decoding="async">
                     </div>
                     @endforeach
                 </div>
@@ -569,8 +573,64 @@
     </div>
 </section>
 
-<!-- Featured brands: Baseus & Ugreen (moved to bottom) -->
-<section class="py-8 md:py-12 bg-gradient-to-b from-black via-[#111] to-black border-y border-gray-800/40" aria-labelledby="featured-brands-heading">
+{{-- ASUS / ROG brand spotlight (SEO) --}}
+<section class="py-10 md:py-14 bg-gradient-to-b from-black via-[#12080a] to-black border-t border-[#e31c25]/25" aria-labelledby="asus-home-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-[#e31c25]/30 bg-gradient-to-br from-[#1a0507]/80 via-[#0d0d0f] to-black p-6 md:p-10 overflow-hidden relative">
+            <div class="absolute -right-10 -top-10 w-56 h-56 bg-[#e31c25]/20 blur-3xl rounded-full pointer-events-none" aria-hidden="true"></div>
+
+            <div class="relative grid lg:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
+                <div>
+                    <div class="flex flex-wrap items-center gap-4 mb-5">
+                        <img src="{{ asset('images/brands/asus-logo.png') }}" alt="Buy ASUS professional and consumer products in Sri Lanka — MSK Computers" class="h-9 sm:h-11 w-auto object-contain" width="160" height="40" loading="lazy" decoding="async">
+                        <img src="{{ asset('images/brands/asus-rog-logo.png') }}" alt="Buy ASUS ROG Republic of Gamers Sri Lanka — MSK Computers" class="h-12 sm:h-14 w-auto object-contain" width="140" height="56" loading="lazy" decoding="async">
+                    </div>
+                    <h2 id="asus-home-heading" class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3">
+                        Buy <span class="text-[#ff4d57]">ASUS</span> in Sri Lanka — ROG &amp; Professional
+                    </h2>
+                    <p class="text-sm sm:text-base text-gray-400 leading-relaxed mb-4 max-w-2xl">
+                        Shop <strong class="text-gray-200">ROG — Republic of Gamers｜Sri Lankan ASUS</strong> for high-performance gaming,
+                        plus <strong class="text-gray-200">ASUS professional and consumer-level products</strong> for work and everyday PCs —
+                        Ragama showroom support and island-wide delivery.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-5 text-[11px] font-semibold text-gray-400">
+                        <span class="px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03]">Island-wide delivery</span>
+                        <span class="px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03]">Warranty guidance</span>
+                        <span class="px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03]">Ragama showroom</span>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="{{ route('asus.index') }}#asus-rog" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#e31c25] hover:bg-[#c41820] text-white font-bold text-sm transition-colors shadow-lg shadow-red-900/25">
+                            <img src="{{ asset('images/brands/asus-rog-logo.png') }}" alt="" class="h-5 w-auto" width="28" height="20" aria-hidden="true">
+                            ROG Republic of Gamers
+                        </a>
+                        <a href="{{ route('asus.index') }}#asus-professional" class="inline-flex items-center px-5 py-3 rounded-lg border border-gray-500 hover:border-white text-white font-semibold text-sm transition-colors">
+                            Professional &amp; Consumer
+                        </a>
+                        <a href="{{ route('asus.index') }}" class="inline-flex items-center px-4 py-3 text-[#ff4d57] hover:text-white font-semibold text-sm transition-colors">
+                            View all ASUS →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <a href="{{ route('asus.index', ['line' => 'rog']) }}" class="block rounded-xl border border-[#e31c25]/35 bg-black/50 p-5 hover:border-[#e31c25] hover:-translate-y-0.5 transition-all duration-300">
+                        <p class="text-xs font-bold tracking-wider text-[#ff4d57] mb-2">GAMING</p>
+                        <h3 class="text-lg font-bold text-white mb-2">ROG — Republic of Gamers｜Sri Lankan ASUS</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Republic of Gamers motherboards, TUF series, and enthusiast components.</p>
+                    </a>
+                    <a href="{{ route('asus.index', ['line' => 'professional']) }}" class="block rounded-xl border border-white/15 bg-black/50 p-5 hover:border-gray-400 hover:-translate-y-0.5 transition-all duration-300">
+                        <p class="text-xs font-bold tracking-wider text-gray-400 mb-2">PRO / HOME</p>
+                        <h3 class="text-lg font-bold text-white mb-2">Professional &amp; Consumer</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">ASUS laptops, Prime boards, monitors, and everyday PC parts.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured brands: Baseus & Ugreen (semantic / SEO) — bottom of homepage -->
+<section class="py-8 md:py-12 bg-gradient-to-b from-black via-[#111] to-black border-t border-gray-800/40" aria-labelledby="featured-brands-heading">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <header class="text-center mb-8 md:mb-10">
             <h2 id="featured-brands-heading" class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2">
@@ -644,12 +704,11 @@
     </div>
 </section>
 
-
 @endsection
 
 @push('structured_data')
 @php
-    $laptopsUrl = route('categories.show', ['category' => 'brand-new-laptops', 'catalog' => 'laptopexpert']);
+    $laptopsUrl = route('categories.show', 'brand-new-laptop');
     $pcBuildUrl = route('categories.show', 'brand-new-pc-build');
 
     $collectionsLd = [
@@ -695,13 +754,12 @@
             '@type' => 'ListItem',
             'position' => $i + 1,
             'item' => [
-                '@type' => 'CollectionPage',
+                '@type' => 'WebPage',
                 'name' => $b['name'] . ' — MSK Computers',
                 'url' => $b['url'],
             ],
         ];
     }
-
     $webPageLd = [
         '@context' => 'https://schema.org',
         '@type' => 'WebPage',
@@ -733,7 +791,7 @@
 @push('scripts')
 <script>
     // Add to Cart from Homepage Function
-    function addToCartFromHome(productId, productName, catalog) {
+    function addToCartFromHome(productId, productName) {
         fetch('/cart/add', {
             method: 'POST',
             headers: {
@@ -743,7 +801,7 @@
             body: JSON.stringify({
                 product_id: productId,
                 quantity: 1,
-                catalog: catalog || document.documentElement.dataset.catalogSource || 'msk'
+                catalog: document.documentElement.dataset.catalogSource || 'msk'
             })
         })
         .then(response => response.json())
@@ -1195,7 +1253,6 @@
                     <div>
                         <p class="text-white font-semibold">0112 95 9005</p>
                         <p class="text-white font-semibold">0777 50 69 39</p>
-                        <p class="text-white font-semibold text-sm"><a href="tel:+94764442221">Laptop Inquiries: 076 444 2221</a></p>
                         <p class="text-gray-400 text-xs">Call us anytime</p>
                     </div>
                 </div>

@@ -29,20 +29,14 @@ return [
     |
     */
 
-    'exclude_msk_menu_category_names' => array_values(array_unique(array_filter(array_map(
-        static fn (string $n) => strtoupper(trim($n)),
-        array_merge(
-            array_filter(array_map('trim', explode(',', (string) env('EXCLUDE_MSK_MENU_CATEGORY_NAMES', '')))),
-            ['LAPTOP', 'LAPTOP ACCESSORIES']
-        )
-    )))),
+    'exclude_msk_menu_category_names' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env('EXCLUDE_MSK_MENU_CATEGORY_NAMES', ''))
+    ))),
 
-    'exclude_msk_menu_category_slugs' => array_values(array_unique(array_filter(array_map(
-        static fn (string $s) => strtolower(trim($s)),
-        array_merge(
-            array_filter(array_map('trim', explode(',', (string) env('EXCLUDE_MSK_MENU_CATEGORY_SLUGS', '')))),
-            ['laptop-accessories']
-        )
-    )))),
+    'exclude_msk_menu_category_slugs' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env('EXCLUDE_MSK_MENU_CATEGORY_SLUGS', ''))
+    ))),
 
 ];

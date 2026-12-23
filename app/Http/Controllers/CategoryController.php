@@ -5,9 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\SmaCategory;
 use App\Models\SmaProduct;
-use App\Models\LaptopExpertCategory;
-use App\Models\LaptopExpertProduct;
-use App\Models\LaptopExpertProductStatus;
 use App\Models\SmaAttribute;
 
 class CategoryController extends Controller
@@ -18,6 +15,8 @@ class CategoryController extends Controller
         $categories = \App\Services\PerformanceCacheService::getMainCategories();
 
         // Load all subcategories for listed main categories in one query
+        $categoriesById = $categories->keyBy('id');
+
         $subcategoriesByParent = SmaCategory::query()
             ->select(['id', 'name', 'slug', 'parent_id'])
             ->whereIn('parent_id', $categories->pluck('id'))
@@ -34,19 +33,21 @@ class CategoryController extends Controller
                 $subcategory->active_products_count = ($subcategory->total_products_count ?? 0) + ($subcategory->subcategory_products_count ?? 0);
                 return $subcategory;
             })
-            ->groupBy('parent_id');
+            ->groupBy('parent_id')
+            ->map(function ($subs, $parentId) use ($categoriesById) {
+                $parentName = $categoriesById->get($parentId)?->name ?? '';
+                return \App\Services\CategoryOrderingService::sortSubcategories($subs, $parentName);
+            });
 
         return view('categories.index', compact('categories', 'subcategoriesByParent'));
     }
 
     public function show(string $category, Request $request)
     {
-        $resolved = \App\Services\CatalogResolver::resolveCategory($category, $request);
-        $category = $resolved['category'];
-        $productModel = $resolved['productModel'];
-        $isLaptopExpert = $resolved['isLaptopExpert'];
+        $category = SmaCategory::where('slug', $category)->orWhere('id', $category)->firstOrFail();
+        $productModel = SmaProduct::class;
 
-        view()->share('catalogSource', $isLaptopExpert ? 'laptopexpert' : 'msk');
+        view()->share('catalogSource', 'msk');
         
         // Get products query
         $productsQuery = $productModel::where(function($query) use ($category) {
@@ -141,10 +142,10 @@ class CategoryController extends Controller
         }
         
         // Get available attributes for this category
-        $availableAttributes = $isLaptopExpert ? collect() : $this->getCategoryAttributes($category->id);
+        $availableAttributes = $this->getCategoryAttributes($category->id);
         
         // Get available product statuses for this category
-        $availableStatuses = $isLaptopExpert ? collect() : $this->getCategoryStatuses($category->id);
+        $availableStatuses = $this->getCategoryStatuses($category->id);
         
         // Get price range for this category
         $priceRange = $this->getPriceRange($category->id, $productModel);
@@ -153,12 +154,13 @@ class CategoryController extends Controller
         if ($request->ajax() || $request->wantsJson()) {
             // Transform products for JSON response
             $transformedProducts = $products->getCollection()->map(function ($product) {
+                // Do NOT append `slug`: append() passes null into getSlugAttribute and
+                // regenerates from name, breaking canonical DB slugs (404 + SEO mismatch).
                 $product->append([
                     'main_image',
                     'final_price',
                     'is_on_sale',
                     'stock_quantity',
-                    'slug',
                 ]);
 
                 // Ensure status is loaded and included in response
@@ -182,6 +184,9 @@ class CategoryController extends Controller
                 // Arrays: force stock_quantity from raw selected `quantity` only (LE + MSK; avoids accessor/cast/JSON quirks).
                 $payload = $product->toArray();
                 $payload['stock_quantity'] = SmaProduct::listingQuantityFromRaw($product->getAttributes()['quantity'] ?? null);
+                // Prefer stored DB slug for filter/AJAX links (same as Blade listing / sitemaps).
+                $storedSlug = $product->getAttributes()['slug'] ?? null;
+                $payload['slug'] = $storedSlug ?: $product->slug;
 
                 return $payload;
             });
@@ -240,10 +245,7 @@ class CategoryController extends Controller
         // Apply status filter if any status names were found
         if (!empty($statusNames)) {
             $statusNames = array_unique($statusNames); // Remove duplicates
-            $statusModel = $productModel === LaptopExpertProduct::class
-                ? LaptopExpertProductStatus::class
-                : \App\Models\SmaProductStatus::class;
-            $statusIds = $statusModel::whereIn('status_name', $statusNames)
+            $statusIds = \App\Models\SmaProductStatus::whereIn('status_name', $statusNames)
                 ->pluck('id')
                 ->toArray();
             

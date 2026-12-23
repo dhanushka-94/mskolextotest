@@ -13,7 +13,6 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
-            'no.cache' => \App\Http\Middleware\DisableHttpCache::class,
         ]);
         
         // Exclude payment callback routes from CSRF verification
