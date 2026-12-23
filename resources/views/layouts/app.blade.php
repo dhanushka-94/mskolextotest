@@ -183,19 +183,19 @@
     @if(isset($isChristmasActive) && $isChristmasActive)
         <div class="christmas-garland" aria-hidden="true"></div>
         <div class="christmas-decorations" aria-hidden="true">
-            <span class="christmas-snowflake">❄</span>
-            <span class="christmas-snowflake">❄</span>
-            <span class="christmas-snowflake">❄</span>
-            <span class="christmas-snowflake">❄</span>
-            <span class="christmas-snowflake">❄</span>
-            <span class="christmas-snowflake">❄</span>
-            <span class="christmas-snowflake">❄</span>
-            <span class="christmas-snowflake">❄</span>
-            <span class="christmas-snowflake">❄</span>
-            <span class="christmas-snowflake christmas-snowflake--gold">✦</span>
-            <span class="christmas-snowflake christmas-snowflake--gold">✦</span>
-            <span class="christmas-snowflake christmas-snowflake--gold">✦</span>
-            @for($i = 0; $i < 6; $i++)<span class="christmas-snowflake">❄</span>@endfor
+            <span class="christmas-snowflake">❅</span>
+            <span class="christmas-snowflake">❅</span>
+            <span class="christmas-snowflake">❅</span>
+            <span class="christmas-snowflake">❅</span>
+            <span class="christmas-snowflake">❅</span>
+            <span class="christmas-snowflake">❅</span>
+            <span class="christmas-snowflake">❅</span>
+            <span class="christmas-snowflake">❅</span>
+            <span class="christmas-snowflake">❅</span>
+            <span class="christmas-snowflake">❅</span>
+            <span class="christmas-snowflake">❅</span>
+            <span class="christmas-snowflake">❅</span>
+            @for($i = 0; $i < 6; $i++)<span class="christmas-snowflake">❅</span>@endfor
         </div>
     @endif
     @if(isset($isChristmasActive) && $isChristmasActive)

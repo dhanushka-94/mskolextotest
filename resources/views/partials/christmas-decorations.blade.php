@@ -5,7 +5,7 @@
     <div class="xmas-bauble b3"></div>
     <div class="xmas-bauble b4"></div>
     <div class="xmas-sleigh">
-        <span class="xmas-trail">✨ ❄ ✨</span>
+        <span class="xmas-trail">✨ ❅ ✨</span>
         <svg viewBox="0 0 430 130" xmlns="http://www.w3.org/2000/svg"><path d="M112 62 Q170 92 232 62 T370 46" stroke="#f5c542" stroke-width="2" fill="none"/><g transform="translate(180 34)">
     <g stroke="#7a4a24" stroke-width="5" stroke-linecap="round" fill="none">
         <path d="M20 46 L6 62"/><path d="M28 48 L22 68"/><path d="M50 48 L62 66"/><path d="M56 44 L74 56"/>
