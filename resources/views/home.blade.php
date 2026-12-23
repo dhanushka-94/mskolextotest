@@ -1253,6 +1253,7 @@
                     <div>
                         <p class="text-white font-semibold">0112 95 9005</p>
                         <p class="text-white font-semibold">0777 50 69 39</p>
+                        <p class="text-white font-semibold text-sm"><a href="tel:+94764442221">Laptop Inquiries: 076 444 2221</a></p>
                         <p class="text-gray-400 text-xs">Call us anytime</p>
                     </div>
                 </div>
